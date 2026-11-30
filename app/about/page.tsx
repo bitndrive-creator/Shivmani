@@ -34,7 +34,7 @@ export default function AboutPage() {
               fontFamily: 'Georgia, serif',
               fontSize: 'clamp(38px, 6vw, 78px)',
               fontWeight: 300,
-              color: '#ffffff',
+              color: '#282722',
               lineHeight: 1.1,
               letterSpacing: '0.02em',
               marginBottom: 32,
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
             <p style={{
               fontSize: 14, letterSpacing: '0.3em', textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.4)', fontFamily: 'sans-serif',
+              color: 'rgba(40,39,34,0.4)', fontFamily: 'sans-serif',
             }}>
               Where India Meets Global Luxury
             </p>
@@ -111,11 +111,11 @@ export default function AboutPage() {
                 fontFamily: 'Georgia, serif',
                 fontSize: 'clamp(24px, 3.5vw, 42px)',
                 fontWeight: 300,
-                color: '#ffffff',
+                color: '#282722',
                 lineHeight: 1.4,
                 letterSpacing: '0.01em',
               }}>
-                "Where India Meets <em style={{ color: '#C9A84C' }}>Global Luxury.</em>"
+                &quot;Where India Meets <em style={{ color: '#C9A84C' }}>Global Luxury.</em>&quot;
               </p>
             </div>
           </div>
@@ -167,11 +167,11 @@ export default function AboutPage() {
             <p style={{ fontSize: 17, letterSpacing: '0.45em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 20, fontFamily: 'sans-serif' }}>Partnerships</p>
             <h2 style={{
               fontFamily: 'Georgia, serif', fontSize: 'clamp(28px, 4vw, 46px)',
-              fontWeight: 300, color: '#ffffff', marginBottom: 20, letterSpacing: '0.01em',
+              fontWeight: 300, color: '#282722', marginBottom: 20, letterSpacing: '0.01em',
             }}>Get in Touch</h2>
             <div style={{ width: 40, height: 1, background: '#C9A84C', margin: '0 auto 28px' }} />
-            <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.45)', marginBottom: 36, lineHeight: 1.8, fontWeight: 300, fontFamily: 'sans-serif' }}>
-              Interested in partnering with Indian Luxury House? We'd love to hear from you.
+            <p style={{ fontSize: 14, color: 'rgba(40,39,34,0.45)', marginBottom: 36, lineHeight: 1.8, fontWeight: 300, fontFamily: 'sans-serif' }}>
+              Interested in partnering with Indian Luxury House? We&apos;d love to hear from you.
             </p>
             <a
               href="mailto:hello@indianluxuryhouse.com"

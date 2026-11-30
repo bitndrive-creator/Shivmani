@@ -79,7 +79,7 @@ export default function PartnerPage() {
     width: '100%',
     background: '#0f0f0f',
     border: '1px solid rgba(201,168,76,0.2)',
-    color: '#ffffff',
+    color: '#282722',
      fontSize: 15,
     padding: '14px 18px',
     outline: 'none',
@@ -113,7 +113,7 @@ export default function PartnerPage() {
             <h1 style={{
               fontFamily: 'Georgia, serif',
               fontSize: 'clamp(36px, 6vw, 74px)',
-              fontWeight: 300, color: '#ffffff',
+              fontWeight: 300, color: '#282722',
               lineHeight: 1.1, letterSpacing: '0.02em', marginBottom: 28,
             }}>
               Partner With <em style={{ color: '#C9A84C' }}>Indian Luxury House</em>
@@ -123,8 +123,8 @@ export default function PartnerPage() {
               <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#1B4D45' }} />
               <div style={{ width: 64, height: 1, background: 'rgba(201,168,76,0.35)' }} />
             </div>
-            <p style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)', fontWeight: 300, fontFamily: 'sans-serif', letterSpacing: '0.02em' }}>
-              Reach India's luxury audience through trusted visibility.
+            <p style={{ fontSize: 16, color: 'rgba(40,39,34,0.5)', fontWeight: 300, fontFamily: 'sans-serif', letterSpacing: '0.02em' }}>
+              Reach India&apos;s luxury audience through trusted visibility.
             </p>
           </div>
 
@@ -166,7 +166,7 @@ export default function PartnerPage() {
           <div style={{ maxWidth: 1100, margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 56 }}>
               <p style={{ fontSize: 15, letterSpacing: '0.45em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 16, fontFamily: 'sans-serif' }}>The Advantage</p>
-              <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, color: '#ffffff', letterSpacing: '0.01em' }}>Why Work With Us</h2>
+              <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, color: '#282722', letterSpacing: '0.01em' }}>Why Work With Us</h2>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }} className="partner-why">
@@ -174,9 +174,9 @@ export default function PartnerPage() {
                 <div key={w.title} style={{ textAlign: 'center', padding: '40px 24px', border: '1px solid rgba(201,168,76,0.12)', position: 'relative' }}>
                   <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 40, height: 1, background: '#C9A84C' }} />
                   <p style={{ fontFamily: 'Georgia, serif', fontSize: 48, fontWeight: 300, color: 'rgba(27,77,69,0.4)', marginBottom: 20, lineHeight: 1 }}>0{i + 1}</p>
-                  <h3 style={{ fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: 400, color: '#ffffff', marginBottom: 14, letterSpacing: '0.02em' }}>{w.title}</h3>
+                  <h3 style={{ fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: 400, color: '#282722', marginBottom: 14, letterSpacing: '0.02em' }}>{w.title}</h3>
                   <div style={{ width: 24, height: 1, background: '#C9A84C', margin: '0 auto 16px' }} />
-                  <p style={{  fontSize: 15, color: 'rgba(255,255,255,0.45)', lineHeight: 1.85, fontWeight: 300, fontFamily: 'sans-serif' }}>{w.desc}</p>
+                  <p style={{  fontSize: 15, color: 'rgba(40,39,34,0.45)', lineHeight: 1.85, fontWeight: 300, fontFamily: 'sans-serif' }}>{w.desc}</p>
                 </div>
               ))}
             </div>
@@ -196,7 +196,7 @@ export default function PartnerPage() {
               <div style={{ width: 48, height: 1, background: '#C9A84C', margin: '0 auto 28px' }} />
               <h3 style={{ fontFamily: 'Georgia, serif', fontSize: 28, fontWeight: 300, color: '#0a0a0a', marginBottom: 16 }}>Thank You</h3>
               <p style={{ fontSize: 14, color: '#666', fontFamily: 'sans-serif', lineHeight: 1.8 }}>
-                We've received your inquiry and will be in touch within 48 hours.
+                We&apos;ve received your inquiry and will be in touch within 48 hours.
               </p>
             </div>
           ) : (
@@ -260,7 +260,7 @@ export default function PartnerPage() {
                 Submit Inquiry
               </button>
 
-              <p style={{  fontSize: 15, color: 'rgba(255,255,255,0.2)', textAlign: 'center', marginTop: 20, fontFamily: 'sans-serif' }}>
+              <p style={{  fontSize: 15, color: 'rgba(40,39,34,0.2)', textAlign: 'center', marginTop: 20, fontFamily: 'sans-serif' }}>
                 Or email us directly at{' '}
                 <a href="mailto:hello@indianluxuryhouse.com" style={{ color: 'rgba(201,168,76,0.5)', textDecoration: 'none' }}>
                   hello@indianluxuryhouse.com
