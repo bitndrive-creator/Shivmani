@@ -12,9 +12,12 @@ export function PropertyImage({ property, variant = 'card' }: { property: Luxury
   </div>;
 }
 
-export default function PropertyCard({ property }: { property: LuxuryProperty }) {
+export default function PropertyCard({ property, detailHref, enquireHref }: { property: LuxuryProperty; detailHref?: string; enquireHref?: string }) {
+  const propertyHref = detailHref ?? `/real-estate/${property.slug}`;
+  const enquiryLink = enquireHref ?? `${propertyHref}#enquiry`;
+
   return <article className="market-card">
-    <Link className="market-card-image-link" href={`/real-estate/${property.slug}`} aria-label={`View ${property.name}`}><PropertyImage property={property} /></Link>
+    <Link className="market-card-image-link" href={propertyHref} aria-label={`View ${property.name}`}><PropertyImage property={property} /></Link>
     <div className="market-card-body">
       <div className="market-card-heading"><div><p className="market-location">{property.location}</p><h2>{property.name}</h2></div><p className="market-price">{formatPropertyPrice(property.priceCrore)}</p></div>
       <p className="market-description">{property.description || 'A property description has not been supplied for this listing.'}</p>
@@ -24,7 +27,7 @@ export default function PropertyCard({ property }: { property: LuxuryProperty })
         <div><dt>Area</dt><dd>{formatPropertyArea(property.areaSqFt) ?? 'Not provided'}</dd></div>
         {property.status && <div><dt>Project status</dt><dd>{property.status}</dd></div>}
       </dl>
-      <div className="market-card-actions"><Link className="market-view-button" href={`/real-estate/${property.slug}`}>View Property <span>↗</span></Link><Link className="market-enquire-link" href={`/real-estate/${property.slug}#enquiry`}>Enquire <span>↗</span></Link></div>
+      <div className="market-card-actions"><Link className="market-view-button" href={propertyHref}>View Property <span>↗</span></Link><Link className="market-enquire-link" href={enquiryLink}>Enquire <span>↗</span></Link></div>
     </div>
   </article>;
 }

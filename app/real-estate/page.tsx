@@ -3,8 +3,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { PROPERTIES, formatIndianNumber } from '@/lib/properties';
+import { PROPERTIES, formatIndianNumber, type LuxuryProperty } from '@/lib/properties';
+import { TRENDING_DEMO_LISTINGS } from '@/data/trending-demo-listings';
 import PropertyCard from './_components/PropertyCard';
+
+type MarketplaceProperty = LuxuryProperty & { isDemo?: boolean };
+
+// Use the same source records and exact image URLs as the homepage Trending rail.
+const demoProperties: MarketplaceProperty[] = TRENDING_DEMO_LISTINGS.map((listing) => ({
+  slug: listing.id,
+  name: listing.title,
+  type: listing.propertyType,
+  location: listing.location,
+  priceCrore: listing.priceINR / 10_000_000,
+  areaSqFt: listing.areaSqFt,
+  bedrooms: listing.bedrooms,
+  image: listing.image,
+  tag: null,
+  status: null,
+  description: null,
+  bathrooms: listing.bathrooms,
+  amenities: [],
+  listedAt: null,
+  isDemo: true,
+}));
+const marketplaceProperties: MarketplaceProperty[] = [...PROPERTIES, ...demoProperties];
 
 const initialFilters = {
   location: '', minPrice: '', maxPrice: '', type: '', bedrooms: '',
@@ -13,8 +36,8 @@ const initialFilters = {
 
 export default function RealEstatePage() {
   const [filters, setFilters] = useState(initialFilters);
-  const types = useMemo(() => [...new Set(PROPERTIES.map((property) => property.type))].sort(), []);
-  const bedroomCounts = useMemo(() => [...new Set(PROPERTIES.flatMap((property) => property.bedrooms === null ? [] : [property.bedrooms]))].sort((a, b) => a - b), []);
+  const types = useMemo(() => [...new Set(marketplaceProperties.map((property) => property.type))].sort(), []);
+  const bedroomCounts = useMemo(() => [...new Set(marketplaceProperties.flatMap((property) => property.bedrooms === null ? [] : [property.bedrooms]))].sort((a, b) => a - b), []);
 
   const results = useMemo(() => {
     const minPrice = filters.minPrice === '' ? null : Number(filters.minPrice);
@@ -23,7 +46,7 @@ export default function RealEstatePage() {
     const maxArea = filters.maxArea === '' ? null : Number(filters.maxArea);
     const search = filters.location.trim().toLocaleLowerCase();
 
-    const matching = PROPERTIES.filter((property) => {
+    const matching = marketplaceProperties.filter((property) => {
       const matchesLocation = !search || `${property.location} ${property.name}`.toLocaleLowerCase().includes(search);
       const matchesType = !filters.type || property.type === filters.type;
       const matchesBedrooms = !filters.bedrooms || property.bedrooms === Number(filters.bedrooms);
@@ -65,7 +88,7 @@ export default function RealEstatePage() {
       <p className="market-filter-note">Bathroom counts and listing dates aren&apos;t included in the supplied property records, so those filters aren&apos;t available yet.</p>
 
       <div className="market-results-line"><p><strong>{formatIndianNumber(results.length)}</strong> {results.length === 1 ? 'property' : 'properties'}</p><span>Showing supplied listing information</span></div>
-      {results.length ? <div className="market-grid">{results.map((property) => <PropertyCard key={property.slug} property={property} />)}</div> : <div className="empty-results"><p className="eyebrow">No matching properties</p><h3>Adjust your filters to continue.</h3><p>Clear all filters to return to the complete collection.</p><button className="market-view-button" type="button" onClick={() => setFilters(initialFilters)}>Clear all filters</button></div>}
+      {results.length ? <div className="market-grid">{results.map((property) => <PropertyCard key={property.slug} property={property} detailHref={property.isDemo ? '/real-estate#properties' : undefined} enquireHref={property.isDemo ? '/partner-with-us?category=real-estate' : undefined} />)}</div> : <div className="empty-results"><p className="eyebrow">No matching properties</p><h3>Adjust your filters to continue.</h3><p>Clear all filters to return to the complete collection.</p><button className="market-view-button" type="button" onClick={() => setFilters(initialFilters)}>Clear all filters</button></div>}
       <p className="market-data-note"><span className="data-mark">◇</span> Prices, area, bedroom counts and project statuses are shown as provided. Project-specific photography, descriptions, bathroom counts, amenities and listing dates are missing for some or all properties. Details and current availability should be confirmed before proceeding.</p>
     </section>
 
