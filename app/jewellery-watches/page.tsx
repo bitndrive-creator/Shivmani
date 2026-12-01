@@ -133,7 +133,7 @@ function WatchCard({ watch, idx }: { watch: WatchSpotlight; idx: number }) {
   const isEven = idx % 2 === 0;
   return (
     <div
-      style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:0, background:'#0A0A0A', border:'1px solid rgba(255,255,255,0.05)', overflow:'hidden', transition:'border-color .3s', ...(hov ? { borderColor:'rgba(201,168,76,0.2)' } : {}) }}
+      style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:0, background:'#0A0A0A', borderWidth:1, borderStyle:'solid', borderColor:hov ? 'rgba(201,168,76,0.2)' : 'rgba(255,255,255,0.05)', overflow:'hidden', transition:'border-color .3s' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       className="watch-row"
     >
