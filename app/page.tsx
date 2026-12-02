@@ -18,6 +18,7 @@ const categories = [
   { name: 'Weddings', href: '/weddings', image: '/images/hero-weddings.jpg', note: 'Celebrations with meaning' },
   { name: 'Hospitality', href: '/hospitality', image: '/images/Hospitality.jpg', note: 'Remarkable escapes' },
   { name: 'Beauty', href: '/beauty', image: '/images/beauty-elton.jpg', note: 'The art of wellbeing' },
+  { name: 'Elite N Class', href: '/automobiles', image: '/images/hero-cars.jpg', note: 'A considered class of motoring' },
 ];
 
 const heroSlides = [
@@ -147,7 +148,7 @@ export default function HomePage() {
 
     <section className="home-intro"><div className="home-intro-inner section-wrap"><p className="eyebrow">A point of view</p><h2>Luxury, with a sense of place.</h2><p>From enduring craft to new destinations, we bring together the people, ideas and experiences shaping contemporary luxury in India and beyond.</p></div></section>
 
-    <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Worlds of distinction</h2></div><span className="section-index">01 — 06</span></div><div className="category-grid">{categories.map((category, index) => <Link href={category.href} className={`category-tile category-tile-${index + 1}`} key={category.href}><div className="category-image"><Image src={category.image} alt={category.name} fill sizes="(max-width: 680px) 100vw, 33vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /></div><div className="category-overlay"><p className="eyebrow">{category.note}</p><h3>{category.name}</h3><span>Discover <b>↗</b></span></div></Link>)}</div></div></section>
+    <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Worlds of distinction</h2></div><span className="section-index">01 — 07</span></div><div className="category-grid">{categories.map((category, index) => <Link href={category.href} className={`category-tile category-tile-${index + 1}`} key={category.name}><div className="category-image"><Image src={category.image} alt={category.name} fill sizes="(max-width: 680px) 100vw, 33vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /></div><div className="category-overlay"><p className="eyebrow">{category.note}</p><h3>{category.name}</h3><span>Discover <b>↗</b></span></div></Link>)}</div></div></section>
 
     <TrendingSection />
 
