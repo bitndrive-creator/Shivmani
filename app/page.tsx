@@ -13,7 +13,7 @@ type Story = {
 };
 
 const categories = [
-  { name: 'Real Estate', href: '/real-estate', image: '/images/real-estate.jpg', note: 'Exceptional addresses' },
+  { name: 'Real Estate', href: '/real-estate', image: '/images/real-estate-residence-01.png', note: 'Exceptional addresses' },
   { name: 'Automobiles', href: '/automobiles', image: '/images/automobiles.jpg', note: 'Design in motion' },
   { name: 'Jewellery & Watches', href: '/jewellery-watches', image: '/images/Bridal Sets.jpg', note: 'Objects to treasure' },
   { name: 'Weddings', href: '/weddings', image: '/images/hero-weddings.jpg', note: 'Celebrations with meaning' },
@@ -47,7 +47,7 @@ const experiences = [
 ];
 
 const heroSlides = [
-  { image: '/images/real-estate.jpg', alt: 'A coastal home with a private pool', caption: 'Architecture · Private residences' },
+  { image: '/images/twilight-ultra-luxury-modern-mansion.png', alt: 'A modern luxury mansion illuminated at twilight', caption: 'Architecture · Private residences' },
   { image: '/images/hero-cars.jpg', alt: 'A grand touring car in a garden setting', caption: 'Automobiles · Design in motion' },
   { image: '/images/hotel-taj.jpg', alt: 'An Indian palace hotel framed by gardens', caption: 'Hospitality · A sense of place' },
   { image: '/images/hero-watches.jpg', alt: 'A fine mechanical watch in warm evening light', caption: 'Watches · Objects of precision' },
@@ -55,7 +55,7 @@ const heroSlides = [
 ];
 
 const categoryImages: Record<string, string> = {
-  'Real Estate': '/images/real-estate.jpg', Automobiles: '/images/automobiles.jpg',
+  'Real Estate': '/images/real-estate-residence-01.png', Automobiles: '/images/automobiles.jpg',
   'Jewellery & Watches': '/images/Jewellery.png', Weddings: '/images/hero-weddings.jpg',
   Hospitality: '/images/Hospitality.jpg', Beauty: '/images/beauty-elton.jpg',
 };

@@ -51,7 +51,7 @@ const BRIDAL_COLLECTIONS = [
 const FINE_BRANDS: Brand[] = [
   { name: 'Cartier',            origin: 'Paris, 1847',    specialty: 'Love & Panthère collections',       img: '/images/Bridal Sets.jpg',           slug: 'cartier'       },
   { name: 'Van Cleef & Arpels', origin: 'Paris, 1906',    specialty: 'Alhambra & floral motifs',          img: '/images/Jewellery.png',             slug: 'van-cleef'     },
-  { name: 'Bulgari',            origin: 'Rome, 1884',     specialty: 'Serpenti & B.zero1',                img: '/images/heirloom & antique.jpg',    slug: 'bvlgari'       },
+  { name: 'Bulgari',            origin: 'Rome, 1884',     specialty: 'Serpenti & B.zero1',                img: '/images/heirloom-antique.jpg',    slug: 'bvlgari'       },
   { name: 'Tiffany & Co.',      origin: 'New York, 1837', specialty: 'Setting & diamond expertise',       img: '/images/Coloured Gemstones.jpg',    slug: 'tiffany'       },
   { name: 'Chopard',            origin: 'Geneva, 1860',   specialty: 'Happy Diamonds & haute joaillerie', img: '/images/Solitaire Diamonds.jpg',    slug: 'chopard'       },
   { name: 'Harry Winston',      origin: 'New York, 1932', specialty: 'Rare diamonds & cluster designs',   img: '/images/Bridal Sets.jpg',           slug: 'harry-winston' },
