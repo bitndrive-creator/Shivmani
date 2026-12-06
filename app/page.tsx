@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { TRENDING_DEMO_LISTINGS, type TrendingDemoListing } from '@/data/trending-demo-listings';
+import { HOSPITALITY_HOTELS } from '@/data/hospitality-hotels';
 
 type Story = {
   _id: string; title: string; slug: string; coverImage?: string; category: string;
@@ -14,11 +15,35 @@ type Story = {
 const categories = [
   { name: 'Real Estate', href: '/real-estate', image: '/images/real-estate.jpg', note: 'Exceptional addresses' },
   { name: 'Automobiles', href: '/automobiles', image: '/images/automobiles.jpg', note: 'Design in motion' },
-  { name: 'Watches & Jewellery', href: '/jewellery-watches', image: '/images/Jewellery.png', note: 'Objects to treasure' },
+  { name: 'Jewellery & Watches', href: '/jewellery-watches', image: '/images/Bridal Sets.jpg', note: 'Objects to treasure' },
   { name: 'Weddings', href: '/weddings', image: '/images/hero-weddings.jpg', note: 'Celebrations with meaning' },
   { name: 'Hospitality', href: '/hospitality', image: '/images/Hospitality.jpg', note: 'Remarkable escapes' },
   { name: 'Beauty', href: '/beauty', image: '/images/beauty-elton.jpg', note: 'The art of wellbeing' },
   { name: 'Elite N Class', href: '/automobiles', image: '/images/hero-cars.jpg', note: 'A considered class of motoring' },
+];
+
+const standards = [
+  { title: 'Handpicked Portfolio', text: 'We personally vet, verify, and curate every estate, timepiece, and collector vehicle in our global catalog.', icon: 'portfolio' },
+  { title: 'Private Client Advisory', text: 'Our dedicated concierge desk orchestrates cross-border acquisitions, private viewings, and bespoke charters tailored to you.', icon: 'advisory' },
+  { title: 'ILH Sovereign Perks', text: 'Unlock off-market listings, priority allocations, and VIP access to global events exclusively through our network.', icon: 'perks' },
+  { title: 'Private Allocations', text: 'Gain direct entry to limited-edition drops, developer pre-launches, and rare collector pieces before they reach the open market.', icon: 'allocation' },
+];
+
+function StandardIcon({ name }: { name: string }) {
+  const paths: Record<string, ReactNode> = {
+    portfolio: <><path d="M2.5 20.5V10l5-4.5 5 4.5v10.5zM12.5 20.5V4l4.5-2.5L21.5 4v16.5z" /><path d="M5.5 12h1.8M5.5 15.5h1.8M15 7h1.8M15 11h1.8M15 15h1.8" /></>,
+    advisory: <><path d="M3 18.5h18v2H3zM6 15.5h12v2H6zM8 15.5v-4.8a4 4 0 0 1 8 0v4.8zM11 6.2V4h2v2.2z" fill="currentColor" stroke="none" /><path d="M7.2 8.1 5.8 6.8M16.8 8.1l1.4-1.3" /></>,
+    perks: <><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" /><path d="M7 13.5h2l1.1-4 2.1 6 1.2-4H17" fill="none" stroke="white" strokeWidth="1.3" /></>,
+    allocation: <><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" /><path d="M7 7h6l5 5-6 6-5-5z" fill="none" stroke="white" strokeWidth="1.3" /><circle cx="10" cy="10" r=".8" fill="white" stroke="none" /></>,
+  };
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+
+const experiences = [
+  { title: 'Private Stays', category: 'Hospitality', href: '/hospitality', image: '/images/hotel-taj.jpg' },
+  { title: 'Celebrations', category: 'Weddings', href: '/weddings', image: '/images/hero-weddings.jpg' },
+  { title: 'Wellbeing Retreats', category: 'Beauty & Wellness', href: '/beauty', image: '/images/spa-ananda.jpg' },
+  { title: 'Considered Partners', category: 'The ILH Network', href: '/curated-partners', image: '/images/hero-partners.jpg' },
 ];
 
 const heroSlides = [
@@ -100,6 +125,18 @@ function TrendingSection() {
   </section>;
 }
 
+function PrivateAllocationsSection() {
+  return <section className="private-allocations" aria-labelledby="private-allocations-title">
+    <div className="section-wrap">
+      <div className="section-heading"><div><p className="eyebrow">Exceptional stays, thoughtfully selected</p><h2 id="private-allocations-title">Private Allocations</h2></div><Link href="/hospitality#hotels" className="text-link">Explore hospitality <span>↗</span></Link></div>
+      <div className="allocation-grid">{HOSPITALITY_HOTELS.map((hotel) => <Link className="allocation-card" href="/hospitality#hotels" key={hotel.name}>
+        <div className="allocation-image"><Image src={hotel.img} alt={hotel.name} fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /></div>
+        <div className="allocation-copy"><p>{hotel.location}</p><h3>{hotel.name}</h3><span>{hotel.rooms}</span></div>
+      </Link>)}</div>
+    </div>
+  </section>;
+}
+
 export default function HomePage() {
   const [stories, setStories] = useState<Story[]>([]);
   const [loading, setLoading] = useState(true);
@@ -141,14 +178,18 @@ export default function HomePage() {
       {outgoingHero !== null && <Image key={`masthead-outgoing-${outgoingHero}`} className="masthead-slide masthead-slide-outgoing" src={heroSlides[outgoingHero].image} alt="" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 48%' }} />}
       <Image key={`masthead-active-${activeHero}`} className={`masthead-slide masthead-slide-active${activeHero > 0 ? ' masthead-slide-enter' : ''}`} src={heroSlides[activeHero].image} alt={heroSlides[activeHero].alt} fill preload={activeHero === 0} sizes="100vw" style={{ objectFit: 'cover', objectPosition: activeHero === 0 ? 'center 48%' : 'center 50%' }} />
       <div className="masthead-wash" />
-      <div className="masthead-content"><p className="eyebrow">The Indian Luxury House Journal</p><h1>A considered view<br />of <em>exceptional living.</em></h1><p className="masthead-intro">Stories, places and objects that shape the way we live — seen through an Indian lens.</p><Link className="button button-light" href="/news">Enter the journal <span>↗</span></Link></div>
+      <div className="masthead-content"><p className="eyebrow">Indian Luxury House</p><h1>The Pinnacle of<br /><em>Global Luxury</em></h1><p className="masthead-tagline">“Gateway to the world&apos;s finest assets.”</p><Link className="button button-light" href="/category">Explore the collection <span>↗</span></Link></div>
       <div className="masthead-caption">{heroSlides[activeHero].caption}</div>
       <div className="masthead-pagination" aria-label="Homepage image slides">{heroSlides.map((slide, index) => <button key={slide.image} type="button" className={index === activeHero ? 'is-active' : ''} onClick={() => transitionHero(index)} aria-label={`Show ${slide.caption}`} aria-pressed={index === activeHero} />)}</div>
     </section>
 
-    <section className="home-intro"><div className="home-intro-inner section-wrap"><p className="eyebrow">A point of view</p><h2>Luxury, with a sense of place.</h2><p>From enduring craft to new destinations, we bring together the people, ideas and experiences shaping contemporary luxury in India and beyond.</p></div></section>
+    <section className="home-intro home-standard" aria-label="The Indian Luxury House difference"><div className="home-standard-copy section-wrap"><h2>Curator of the world&apos;s most exceptional assets</h2><p>Born in India with a borderless vision, ILH connects discerning collectors and global investors with the world&apos;s finest trophy real estate, rare hypercars, haute joaillerie, and bespoke experiences.</p><p>Every asset in our portfolio is vetted for provenance, rarity, and distinction.</p></div><div className="home-standard-grid section-wrap">{standards.map((standard) => <article className="standard-card" key={standard.title}><div className="standard-icon"><StandardIcon name={standard.icon} /></div><h2>{standard.title}</h2><p>{standard.text}</p></article>)}</div></section>
 
     <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Worlds of distinction</h2></div><span className="section-index">01 — 07</span></div><div className="category-grid">{categories.map((category, index) => <Link href={category.href} className={`category-tile category-tile-${index + 1}`} key={category.name}><div className="category-image"><Image src={category.image} alt={category.name} fill sizes="(max-width: 680px) 100vw, 33vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /></div><div className="category-overlay"><p className="eyebrow">{category.note}</p><h3>{category.name}</h3><span>Discover <b>↗</b></span></div></Link>)}</div></div></section>
+
+    <PrivateAllocationsSection />
+
+    <section className="home-experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div><p className="experiences-intro">Thoughtful hospitality and personal moments, selected to reflect the ILH point of view.</p></div><div className="experience-grid">{experiences.map((experience) => <Link href={experience.href} className="experience-card" key={experience.title}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
 
     <TrendingSection />
 

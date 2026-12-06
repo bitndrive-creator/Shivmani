@@ -46,6 +46,29 @@ const MOCK_POSTS: Post[] = [
   { id: '6', title: 'Tom Ford vs Brunello Cucinelli: The Definitive Style Guide', slug: 'tom-ford-vs-brunello-cucinelli-style-guide', category: 'Style', excerpt: 'Two titans of menswear, two completely opposing visions of luxury.', author: 'J. White', publishedAt: '2026-03-28', readTime: 6, imageUrl: '/images/placeholder-style.jpg', tags: ['Style', 'Fashion'] },
 ];
 
+const HOUSE_CATEGORIES = [
+  { name: 'Accessories', image: '/images/bulgari.jpg', href: '/coming-soon/accessories' },
+  { name: 'Apparel', image: '/images/Manish Malhotra.jpg', href: '/coming-soon/couture-style' },
+  { name: 'Art', image: '/images/Morvi Images.jpg', href: '/coming-soon/art-living' },
+  { name: 'Bags', image: '/images/category-bags.png', href: '/coming-soon/accessories' },
+  { name: 'Bikes', image: '/images/category-bikes.png', href: '/coming-soon/bikes' },
+  { name: 'Cars', image: '/images/automobiles.jpg', href: '/automobiles' },
+  { name: 'Collectibles', image: '/images/heirloom & antique.jpg', href: '/coming-soon/collectibles' },
+  { name: 'Experiences', image: '/images/hotel-aman.jpg', href: '/hospitality' },
+  { name: 'Flowers', image: '/images/category-flowers.png', href: '/coming-soon/flowers' },
+  { name: 'Furniture, Furnishing & Interiors', image: '/images/hero-home.jpg', href: '/coming-soon/art-living' },
+  { name: 'Global Events', image: '/images/hero-weddings.jpg', href: '/coming-soon/hospitality-events' },
+  { name: 'Hotels, Resorts, Spa & Wellness', image: '/images/spa-ananda.jpg', href: '/hospitality' },
+  { name: 'Jets & Choppers', image: '/images/category-jets.png', href: '/coming-soon/jets-yachts' },
+  { name: 'Jewellery', image: '/images/Bridal Sets.jpg', href: '/jewellery-watches' },
+  { name: 'Personal Concierge', image: '/images/hero-partners.jpg', href: '/curated-partners' },
+  { name: 'Real Estate', image: '/images/real-estate.jpg', href: '/real-estate' },
+  { name: 'Rentals', image: null, href: '/coming-soon/rentals' },
+  { name: 'Signature', image: '/images/hero-style.jpg', href: '/coming-soon/signature' },
+  { name: 'Watches', image: '/images/watch.jpg', href: '/jewellery-watches' },
+  { name: 'Yachts, Cruise & More', image: '/images/hero-yachts.jpg', href: '/coming-soon/jets-yachts' },
+];
+
 // ─── Header ──────────────────────────────────────────────
 function Header() {
   return (
@@ -113,7 +136,7 @@ function BlogCard({ post, variant = 'default' }: { post: Post; variant?: 'defaul
 export default function CategoryPage({ params }: { params?: { slug?: string } }) {
   const cat = CATEGORIES.find((c) => c.slug === params?.slug);
   if (!cat && !params?.slug) {
-    return <><Header /><main className="legacy-category-index"><section className="section-wrap"><p className="eyebrow">Explore the journal</p><h1>Worlds of distinction</h1><p className="category-index-intro">Discover the ideas, places and objects that shape contemporary luxury.</p><div className="legacy-category-grid">{CATEGORIES.map((category) => <Link href={`/category/${category.slug}`} className="legacy-category-card" key={category.slug}><div><Image src={category.heroImage} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /></div><span className="eyebrow">{category.description}</span><h2>{category.name}</h2><span className="legacy-category-link">Explore the journal ↗</span></Link>)}</div></section></main></>;
+    return <main className="house-category-page"><section className="section-wrap"><div className="house-category-heading"><p className="eyebrow">The Indian Luxury House collection</p><h1>Categories</h1><p>Explore exceptional objects, places and experiences across the worlds of ILH.</p></div><div className="house-category-grid">{HOUSE_CATEGORIES.map((category, index) => <Link href={category.href} className="house-category-card" aria-label={`Explore ${category.name}`} key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span><i aria-hidden="true">↗</i></div></Link>)}</div></section></main>;
   }
   if (!cat) notFound();
 

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { HOSPITALITY_HOTELS, type HospitalityHotel } from '@/data/hospitality-hotels';
 
 // ── TYPES ─────────────────────────────────────────────────────
 interface Post {
@@ -46,13 +47,6 @@ const CAT_SLUG_MAP: Record<string, string> = {
 };
 
 // ── LUXURY HOTELS ──────────────────────────────────────────────
-const HOTELS = [
-  { name: 'The Oberoi Udaivilas',    location: 'Udaipur, Rajasthan', rooms: '87 Suites', img: '/images/hotel-oberoi.jpg'    },
-  { name: 'Taj Lake Palace',         location: 'Udaipur, Rajasthan', rooms: '83 Rooms',  img: '/images/hotel-taj.jpg'       },
-  { name: 'Aman New Delhi',          location: 'New Delhi',          rooms: '182 Rooms', img: '/images/hotel-aman.jpg'      },
-  { name: 'Six Senses Fort Barwara', location: 'Rajasthan',          rooms: '48 Suites', img: '/images/hotel-sixsenses.jpg' },
-];
-
 // ── FINE DINING ────────────────────────────────────────────────
 const DINING = [
   { name: 'Indian Accent',      location: 'New Delhi', cuisine: 'Modern Indian',        img: '/images/dining-indianaccent.jpg' },
@@ -149,7 +143,7 @@ function BlogSkeleton({ big = false }: { big?: boolean }) {
 }
 
 // ── HOTEL CARD ─────────────────────────────────────────────────
-function HotelCard({ h }: { h: typeof HOTELS[0] }) {
+function HotelCard({ h }: { h: HospitalityHotel }) {
   const [hov, setHov] = useState(false);
   return (
     <div style={{ cursor: 'default' }} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
@@ -384,7 +378,7 @@ export default function HospitalityPage() {
               <SectionHeader eyebrow="Palace & Heritage Hotels" title="Extraordinary Stays" />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }} className="ilh-h-4">
-              {HOTELS.map((h, i) => <HotelCard key={i} h={h} />)}
+              {HOSPITALITY_HOTELS.map((h) => <HotelCard key={h.name} h={h} />)}
             </div>
           </div>
         </section>
