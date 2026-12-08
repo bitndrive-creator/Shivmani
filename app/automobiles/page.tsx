@@ -285,14 +285,14 @@ export default function AutomobilesPage() {
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20, fontSize: 15, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#C9A84C' }}>
       <Link href="/" className="ilh-breadcrumb-link" style={{ color: '#C9A84C', textDecoration: 'none', fontWeight: 700 }}>Home</Link>
       <span>/</span>
-      <span style={{ fontWeight: 700 }}>Automobiles</span>
+      <span style={{ fontWeight: 700 }}>Bikes & Cars</span>
     </div>
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(10,10,10,0.85)', border: '1px solid rgba(201,168,76,0.3)', padding: '8px 16px', marginBottom: 20, width: 'fit-content' }}>
       <span style={{ color: '#C9A84C', fontSize: 16 }}>✦</span>
-      <span style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#282722', fontWeight: 700 }}>Automobiles</span>
+      <span style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#282722', fontWeight: 700 }}>Bikes & Cars</span>
     </div>
     <h1 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(32px,6vw,72px)', fontWeight: 700, color: '#282722', lineHeight: 1.1, marginBottom: 18, letterSpacing: '0.015em' }}>
-      Auto<em style={{ color: '#DFC27A', fontStyle: 'italic' }}>mobiles</em>
+      Bikes <em style={{ color: '#DFC27A', fontStyle: 'italic' }}>&amp; Cars</em>
     </h1>
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
       <span style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9A84C', fontWeight: 700 }}>Indian Luxury House</span>
@@ -357,23 +357,23 @@ export default function AutomobilesPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24, fontSize: 15, letterSpacing: '0.26em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.4)' }}>
               <Link href="/" className="ilh-breadcrumb-link">Home</a>
               <span style={{ opacity: 0.4 }}>/</span>
-              <span style={{ color: '#C9A84C' }}>Automobiles</span>
+              <span style={{ color: '#C9A84C' }}>Bikes & Cars</span>
             </div>
 
             <p style={{ fontSize: 15, letterSpacing: '0.5em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.6)', marginBottom: 18 }}>Indian Luxury House</p>
             <h1 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(44px,8vw,100px)', fontWeight: 300, color: '#282722', lineHeight: 1.03, marginBottom: 22, letterSpacing: '0.015em' }}>
-              Auto<em style={{ color: '#DFC27A', fontStyle: 'italic' }}>mobiles</em>
+              Bikes <em style={{ color: '#DFC27A', fontStyle: 'italic' }}>&amp; Cars</em>
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 24, fontSize: 15, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#C9A84C' }}>
   <Link href="/" className="ilh-breadcrumb-link" style={{ color: '#C9A84C', textDecoration: 'none', fontWeight: 700 }}>Home</a>
   <span style={{ color: '#C9A84C' }}>/</span>
-  <span style={{ color: '#C9A84C', fontWeight: 700 }}>Automobiles</span>
+  <span style={{ color: '#C9A84C', fontWeight: 700 }}>Bikes & Cars</span>
 </div>
 
 <p style={{ fontSize: 15, letterSpacing: '0.5em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 18, fontWeight: 700 }}>Indian Luxury House</p>
 
 <h1 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(44px,8vw,100px)', fontWeight: 700, color: '#282722', lineHeight: 1.03, marginBottom: 22, letterSpacing: '0.015em' }}>
-  Auto<em style={{ color: '#DFC27A', fontStyle: 'italic' }}>mobiles</em>
+  Bikes <em style={{ color: '#DFC27A', fontStyle: 'italic' }}>&amp; Cars</em>
 </h1>
              <p style={{ fontSize: 16, color: 'rgba(40,39,34,0.5)', fontWeight: 300, lineHeight: 1.75, maxWidth: 520, marginBottom: 44, letterSpacing: '0.02em' }}>
               Luxury performance, prestige, and collector culture — the finest cars and motorcycles available in India, curated for connoisseurs.

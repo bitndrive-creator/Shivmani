@@ -22,6 +22,29 @@ const categories = [
   { name: 'Elite N Class', href: '/automobiles', image: '/images/hero-cars.jpg', note: 'A considered class of motoring' },
 ];
 
+const collectionCategories = [
+  { name: 'Accessories', image: '/images/bulgari.jpg', href: '/coming-soon/accessories' },
+  { name: 'Apparel', image: '/images/Manish Malhotra.jpg', href: '/coming-soon/couture-style' },
+  { name: 'Art', image: '/images/Morvi Images.jpg', href: '/coming-soon/art-living' },
+  { name: 'Bags', image: '/images/category-bags.png', href: '/coming-soon/accessories' },
+  { name: 'Bikes', image: '/images/category-bikes.png', href: '/coming-soon/bikes' },
+  { name: 'Cars', image: '/images/automobiles.jpg', href: '/automobiles' },
+  { name: 'Collectibles', image: '/images/heirloom-antique.jpg', href: '/coming-soon/collectibles' },
+  { name: 'Experiences', image: '/images/hotel-aman.jpg', href: '/hospitality' },
+  { name: 'Flowers', image: '/images/category-flowers.png', href: '/coming-soon/flowers' },
+  { name: 'Furniture, Furnishing & Interiors', image: '/images/hero-home.jpg', href: '/coming-soon/art-living' },
+  { name: 'Global Events', image: '/images/hero-weddings.jpg', href: '/coming-soon/hospitality-events' },
+  { name: 'Hotels, Resorts, Spa & Wellness', image: '/images/spa-ananda.jpg', href: '/hospitality' },
+  { name: 'Jets & Choppers', image: '/images/category-jets.png', href: '/coming-soon/jets-yachts' },
+  { name: 'Jewellery', image: '/images/Bridal Sets.jpg', href: '/jewellery-watches' },
+  { name: 'Personal Concierge', image: '/images/hero-partners.jpg', href: '/curated-partners' },
+  { name: 'Real Estate', image: '/images/real-estate-residence-01.png', href: '/real-estate' },
+  { name: 'Rentals', image: '/images/real-estate-residence-02.png', href: '/coming-soon/rentals' },
+  { name: 'Signature', image: '/images/hero-style.jpg', href: '/coming-soon/signature' },
+  { name: 'Watches', image: '/images/watch.jpg', href: '/jewellery-watches' },
+  { name: 'Yachts, Cruise & More', image: '/images/hero-yachts.jpg', href: '/coming-soon/jets-yachts' },
+];
+
 const standards = [
   { title: 'Handpicked Portfolio', text: 'We personally vet, verify, and curate every estate, timepiece, and collector vehicle in our global catalog.', icon: 'portfolio' },
   { title: 'Private Client Advisory', text: 'Our dedicated concierge desk orchestrates cross-border acquisitions, private viewings, and bespoke charters tailored to you.', icon: 'advisory' },
@@ -185,7 +208,7 @@ export default function HomePage() {
 
     <section className="home-intro home-standard" aria-label="The Indian Luxury House difference"><div className="home-standard-copy section-wrap"><h2>Curator of the world&apos;s most exceptional assets</h2><p>Born in India with a borderless vision, ILH connects discerning collectors and global investors with the world&apos;s finest trophy real estate, rare hypercars, haute joaillerie, and bespoke experiences.</p><p>Every asset in our portfolio is vetted for provenance, rarity, and distinction.</p></div><div className="home-standard-grid section-wrap">{standards.map((standard) => <article className="standard-card" key={standard.title}><div className="standard-icon"><StandardIcon name={standard.icon} /></div><h2>{standard.title}</h2><p>{standard.text}</p></article>)}</div></section>
 
-    <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Worlds of distinction</h2></div><span className="section-index">01 — 07</span></div><div className="category-grid">{categories.map((category, index) => <Link href={category.href} className={`category-tile category-tile-${index + 1}`} key={category.name}><div className="category-image"><Image src={category.image} alt={category.name} fill sizes="(max-width: 680px) 100vw, 33vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /></div><div className="category-overlay"><p className="eyebrow">{category.note}</p><h3>{category.name}</h3><span>Discover <b>↗</b></span></div></Link>)}</div></div></section>
+    <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Categories</h2></div><span className="section-index">01 — 20</span></div><div className="house-category-grid">{collectionCategories.map((category, index) => <Link href={category.href} className="house-category-card" aria-label={`Explore ${category.name}`} key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span></div></Link>)}</div></div></section>
 
     <PrivateAllocationsSection />
 

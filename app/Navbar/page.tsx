@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 const categories = [
   { label: 'Real Estate', href: '/real-estate' },
-  { label: 'Cars', href: '/automobiles' },
+  { label: 'Bikes & Cars', href: '/automobiles' },
   { label: 'Jewellery & Watches', href: '/jewellery-watches' },
 ];
 
@@ -42,8 +42,8 @@ export default function Navbar({ layout = false }: { layout?: boolean }) {
   if (layout && (hasOwnHeader || pathname === '/Navbar')) return null;
   return <header className={`site-header${lightHeader ? ' site-header-light' : ''}${scrolled ? ' is-scrolled' : ''}`}><div className="site-header-inner">
     <Link href="/" className="brand-mark" aria-label="Indian Luxury House home"><Image src="/logos.png" alt="" width={44} height={44} priority /><span><strong>Indian</strong><small>Luxury House</small></span></Link>
-    <nav className="desktop-nav" aria-label="Main navigation">{categories.map((category) => <Link className={pathname.startsWith(category.href) ? 'is-current' : ''} href={category.href} key={category.href}>{category.label}</Link>)}<Link className={pathname === '/category' ? 'is-current' : ''} href="/category">Categories</Link><div className="nav-categories"><button type="button" aria-haspopup="true">Coming Soon <span>⌄</span></button><div className="nav-dropdown">{comingSoon.map((category) => <Link href={`/coming-soon/${category.slug}`} key={category.slug}>{category.label}<span>↗</span></Link>)}</div></div></nav>
-    <Link className="header-contact" href="/partner-with-us">Sell / List with Us <span>↗</span></Link>
+    <nav className="desktop-nav" aria-label="Main navigation">{categories.map((category) => <Link className={pathname.startsWith(category.href) ? 'is-current' : ''} href={category.href} key={category.href}>{category.label}</Link>)}<div className="nav-categories"><button type="button" aria-haspopup="true">Coming Soon <span>⌄</span></button><div className="nav-dropdown">{comingSoon.map((category) => <Link href={`/coming-soon/${category.slug}`} key={category.slug}>{category.label}<span>↗</span></Link>)}</div></div></nav>
+    <div className="header-auth"><Link href="/login">Log in</Link><Link className="header-contact" href="/signup">Sign up</Link></div>
     <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
-  </div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{categories.map((category) => <Link href={category.href} key={category.href} onClick={() => setOpen(false)}>{category.label}</Link>)}<Link href="/category" onClick={() => setOpen(false)}>Categories</Link>{comingSoon.map((category) => <Link href={`/coming-soon/${category.slug}`} key={category.slug} onClick={() => setOpen(false)}>{category.label} · Coming Soon</Link>)}<Link href="/partner-with-us" onClick={() => setOpen(false)}>Sell / List with Us</Link><Link href="/about" onClick={() => setOpen(false)}>About the House</Link></nav>}</header>;
+  </div>{open && <nav className="mobile-nav" aria-label="Mobile navigation">{categories.map((category) => <Link href={category.href} key={category.href} onClick={() => setOpen(false)}>{category.label}</Link>)}<p className="mobile-nav-label">Coming Soon</p>{comingSoon.map((category) => <Link href={`/coming-soon/${category.slug}`} key={category.slug} onClick={() => setOpen(false)}>{category.label}</Link>)}<Link href="/login" onClick={() => setOpen(false)}>Log in</Link><Link href="/signup" onClick={() => setOpen(false)}>Sign up</Link></nav>}</header>;
 }
