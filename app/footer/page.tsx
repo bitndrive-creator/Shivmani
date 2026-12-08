@@ -5,14 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const categories = [
-  ['Real Estate', '/real-estate'], ['Bike and Cars', '/automobiles'],
-  ['Jewellery & Watches', '/jewellery-watches'], ['Weddings', '/weddings'],
-  ['Hospitality', '/hospitality'], ['Beauty', '/beauty'], ['Curated Partners', '/curated-partners'],
-  ['Jets & Yachts · Coming Soon', '/coming-soon/jets-yachts'], ['Couture & Style · Coming Soon', '/coming-soon/couture-style'],
-  ['Art & Living · Coming Soon', '/coming-soon/art-living'], ['Hospitality & Events · Coming Soon', '/coming-soon/hospitality-events'],
-  ['Accessories · Coming Soon', '/coming-soon/accessories'], ['Bikes · Coming Soon', '/coming-soon/bikes'],
-  ['Collectibles · Coming Soon', '/coming-soon/collectibles'], ['Flowers · Coming Soon', '/coming-soon/flowers'],
-  ['Rentals · Coming Soon', '/coming-soon/rentals'], ['Signature · Coming Soon', '/coming-soon/signature'],
+  ['Real Estate', '/real-estate'],
+  ['Bikes & Cars', '/automobiles'],
+  ['Jewellery & Watches', '/jewellery-watches'],
+  ['Jets & Yachts', '/coming-soon/jets-yachts'],
+  ['Couture & Style', '/coming-soon/couture-style'],
+  ['Art & Living', '/coming-soon/art-living'],
+  ['Hospitality & Events', '/coming-soon/hospitality-events'],
 ];
 
 export default function Footer({ layout = false }: { layout?: boolean }) {

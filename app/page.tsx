@@ -65,14 +65,14 @@ function StandardIcon({ name }: { name: string }) {
 const experiences = [
   { title: 'Private Stays', category: 'Hospitality', href: '/hospitality', image: '/images/hotel-taj.jpg' },
   { title: 'Celebrations', category: 'Weddings', href: '/weddings', image: '/images/hero-weddings.jpg' },
-  { title: 'Wellbeing Retreats', category: 'Beauty & Wellness', href: '/beauty', image: '/images/spa-ananda.jpg' },
+  { title: 'Wellbeing Retreats', category: 'Beauty & Wellness', href: '/beauty', image: '/images/hero-private-pool-retreat.jpg' },
   { title: 'Considered Partners', category: 'The ILH Network', href: '/curated-partners', image: '/images/hero-partners.jpg' },
 ];
 
 const heroSlides = [
   { image: '/images/twilight-ultra-luxury-modern-mansion.png', alt: 'A modern luxury mansion illuminated at twilight', caption: 'Architecture · Private residences' },
   { image: '/images/hero-cars.jpg', alt: 'A grand touring car in a garden setting', caption: 'Automobiles · Design in motion' },
-  { image: '/images/hotel-taj.jpg', alt: 'An Indian palace hotel framed by gardens', caption: 'Hospitality · A sense of place' },
+  { image: '/images/hero-private-pool-retreat.jpg', alt: 'A private pool overlooking the ocean at dusk', caption: 'Hospitality · A sense of place' },
   { image: '/images/hero-watches.jpg', alt: 'A fine mechanical watch in warm evening light', caption: 'Watches · Objects of precision' },
   { image: '/images/spa-ananda.jpg', alt: 'A quiet moment in a forest retreat', caption: 'Wellbeing · The art of restoration' },
 ];
