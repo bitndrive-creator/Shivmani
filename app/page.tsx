@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { TRENDING_DEMO_LISTINGS, type TrendingDemoListing } from '@/data/trending-demo-listings';
-import { HOSPITALITY_HOTELS } from '@/data/hospitality-hotels';
 
 type Story = {
   _id: string; title: string; slug: string; coverImage?: string; category: string;
@@ -23,26 +22,26 @@ const categories = [
 ];
 
 const collectionCategories = [
-  { name: 'Accessories', image: '/images/bulgari.jpg', href: '/coming-soon/accessories' },
-  { name: 'Apparel', image: '/images/Manish Malhotra.jpg', href: '/coming-soon/couture-style' },
-  { name: 'Art', image: '/images/Morvi Images.jpg', href: '/coming-soon/art-living' },
-  { name: 'Bags', image: '/images/category-bags.png', href: '/coming-soon/accessories' },
-  { name: 'Bikes', image: '/images/category-bikes.png', href: '/coming-soon/bikes' },
-  { name: 'Cars', image: '/images/automobiles.jpg', href: '/automobiles' },
-  { name: 'Collectibles', image: '/images/heirloom-antique.jpg', href: '/coming-soon/collectibles' },
-  { name: 'Experiences', image: '/images/hotel-aman.jpg', href: '/hospitality' },
+  { name: 'Accessories', image: '/images/assesories.jpeg', href: '/coming-soon/accessories' },
+  { name: 'Apparel', image: '/images/appreals.jpeg', href: '/coming-soon/couture-style' },
+  { name: 'Art', image: '/images/art.jpeg', href: '/coming-soon/art-living' },
+  { name: 'Bags', image: '/images/bags.jpeg', href: '/coming-soon/accessories' },
+  { name: 'Bikes', image: '/images/bike.jpeg', href: '/coming-soon/bikes' },
+  { name: 'Cars', image: '/images/cars.jpeg', href: '/automobiles' },
+  { name: 'Collectibles', image: '/images/collectibles.jpeg', href: '/coming-soon/collectibles' },
+  { name: 'Experiences', image: '/images/experinces.jpeg', href: '/hospitality' },
   { name: 'Flowers', image: '/images/category-flowers.png', href: '/coming-soon/flowers' },
-  { name: 'Furniture, Furnishing & Interiors', image: '/images/hero-home.jpg', href: '/coming-soon/art-living' },
-  { name: 'Global Events', image: '/images/hero-weddings.jpg', href: '/coming-soon/hospitality-events' },
+  { name: 'Furniture, Furnishing & Interiors', image: '/images/Furniture.jpeg', href: '/coming-soon/art-living' },
+  { name: 'Global Events', image: '/images/global.jpeg', href: '/coming-soon/hospitality-events' },
   { name: 'Hotels, Resorts, Spa & Wellness', image: '/images/spa-ananda.jpg', href: '/hospitality' },
   { name: 'Jets & Choppers', image: '/images/category-jets.png', href: '/coming-soon/jets-yachts' },
-  { name: 'Jewellery', image: '/images/Bridal Sets.jpg', href: '/jewellery-watches' },
+  { name: 'Jewellery', image: '/images/jwellery.jpeg', href: '/jewellery-watches' },
   { name: 'Personal Concierge', image: '/images/hero-partners.jpg', href: '/curated-partners' },
   { name: 'Real Estate', image: '/images/real-estate-residence-01.png', href: '/real-estate' },
-  { name: 'Rentals', image: '/images/real-estate-residence-02.png', href: '/coming-soon/rentals' },
-  { name: 'Signature', image: '/images/hero-style.jpg', href: '/coming-soon/signature' },
-  { name: 'Watches', image: '/images/watch.jpg', href: '/jewellery-watches' },
-  { name: 'Yachts, Cruise & More', image: '/images/hero-yachts.jpg', href: '/coming-soon/jets-yachts' },
+  { name: 'Rentals', image: '/images/rentals.jpeg', href: '/coming-soon/rentals' },
+  { name: 'Signature', image: '/images/signature.jpeg', href: '/coming-soon/signature' },
+  { name: 'Watches', image: '/images/watches.jpeg', href: '/jewellery-watches' },
+  { name: 'Yachts, Cruise & More', image: '/images/yachts.jpeg', href: '/coming-soon/jets-yachts' },
 ];
 
 const standards = [
@@ -63,10 +62,17 @@ function StandardIcon({ name }: { name: string }) {
 }
 
 const experiences = [
-  { title: 'Private Stays', category: 'Hospitality', href: '/hospitality', image: '/images/hotel-taj.jpg' },
-  { title: 'Celebrations', category: 'Weddings', href: '/weddings', image: '/images/hero-weddings.jpg' },
-  { title: 'Wellbeing Retreats', category: 'Beauty & Wellness', href: '/beauty', image: '/images/hero-private-pool-retreat.jpg' },
-  { title: 'Considered Partners', category: 'The ILH Network', href: '/curated-partners', image: '/images/hero-partners.jpg' },
+  { title: 'Hot Air Balloon', href: '/hospitality', image: '/images/exp-air.jpeg' },
+  { title: 'Wimbledon', href: '/weddings', image: '/images/wimbledon.jpeg' },
+  { title: 'Monaco Grand Prix', href: '/beauty', image: '/images/monaco.jpeg' },
+  { title: 'Haute Couture Week', href: '/curated-partners', image: '/images/haut.jpeg' },
+];
+
+const privateAllocations = [
+  { title: 'Art', image: '/images/pvt-art.jpeg', href: '/coming-soon/art-living' },
+  { title: 'Jewellery', image: '/images/pvt-jwell.jpeg', href: '/jewellery-watches' },
+  { title: 'Timepieces', image: '/images/pvt-time.jpeg', href: '/jewellery-watches' },
+  { title: 'Vintage Collections', image: '/images/pvt-vintag.jpeg', href: '/coming-soon/collectibles' },
 ];
 
 const heroSlides = [
@@ -151,10 +157,10 @@ function TrendingSection() {
 function PrivateAllocationsSection() {
   return <section className="private-allocations" aria-labelledby="private-allocations-title">
     <div className="section-wrap">
-      <div className="section-heading"><div><p className="eyebrow">Exceptional stays, thoughtfully selected</p><h2 id="private-allocations-title">Private Allocations</h2></div><Link href="/hospitality#hotels" className="text-link">Explore hospitality <span>↗</span></Link></div>
-      <div className="allocation-grid">{HOSPITALITY_HOTELS.map((hotel) => <Link className="allocation-card" href="/hospitality#hotels" key={hotel.name}>
-        <div className="allocation-image"><Image src={hotel.img} alt={hotel.name} fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /></div>
-        <div className="allocation-copy"><p>{hotel.location}</p><h3>{hotel.name}</h3><span>{hotel.rooms}</span></div>
+      <div className="section-heading"><div><p className="eyebrow">Art, jewellery, watches &amp; rare finds</p><h2 id="private-allocations-title">Private Allocations</h2></div><Link href="/category" className="text-link">Explore the collection <span>↗</span></Link></div>
+      <div className="allocation-grid">{privateAllocations.map((item) => <Link className="allocation-card" href={item.href} key={item.title}>
+        <div className="allocation-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /></div>
+        <div className="allocation-copy"><h3>{item.title}</h3></div>
       </Link>)}</div>
     </div>
   </section>;
@@ -210,11 +216,11 @@ export default function HomePage() {
 
     <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Categories</h2></div><span className="section-index">01 — 20</span></div><div className="house-category-grid">{collectionCategories.map((category, index) => <Link href={category.href} className="house-category-card" aria-label={`Explore ${category.name}`} key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span></div></Link>)}</div></div></section>
 
+    <TrendingSection />
+
     <PrivateAllocationsSection />
 
     <section className="home-experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div><p className="experiences-intro">Thoughtful hospitality and personal moments, selected to reflect the ILH point of view.</p></div><div className="experience-grid">{experiences.map((experience) => <Link href={experience.href} className="experience-card" key={experience.title}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
-
-    <TrendingSection />
 
     <section className="home-journal"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Perspectives & discoveries</p><h2>From the journal</h2></div><Link href="/news" className="text-link">All stories <span>↗</span></Link></div>{loading ? <div className="story-loading">A fresh edit is being prepared…</div> : ordered.length ? <div className="story-grid">{ordered.slice(0, 3).map((story, index) => <StoryCard key={story._id} story={story} featured={index === 0} />)}</div> : <div className="story-loading">New stories are on their way. In the meantime, explore the worlds of the house.</div>}</div></section>
 

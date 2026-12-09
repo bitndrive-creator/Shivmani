@@ -35,6 +35,9 @@ a { color: inherit; }
 .site-header.is-scrolled .desktop-nav > a, .site-header.is-scrolled .nav-categories > button { color: #625f57; }
 .site-header.is-scrolled .desktop-nav > a:hover, .site-header.is-scrolled .desktop-nav > a.is-current, .site-header.is-scrolled .nav-categories > button:hover { color: var(--gold); }
 .site-header.is-scrolled .header-contact { color: #62563d; border-color: rgba(170,137,80,.48); }
+.site-header.is-scrolled .header-account-links > a, .site-header-light .header-account-links > a { color: #282722; }
+.site-header.is-scrolled .header-account-links > span, .site-header-light .header-account-links > span { color: rgba(40,39,34,.55); }
+.site-header.is-scrolled .header-sell, .site-header-light .header-sell { color: #62563d; }
 .site-header.is-scrolled .menu-toggle { border-color: var(--line); }
 .site-header.is-scrolled .menu-toggle span { background: var(--foreground); }
 .site-header-light { color: var(--foreground); border-bottom-color: var(--line); }
@@ -63,8 +66,10 @@ a { color: inherit; }
 .header-contact { color: #f3e8d0; border: 1px solid rgba(231,216,185,.52); padding: 12px 15px; text-decoration: none; font-size: 9px; text-transform: uppercase; letter-spacing: .13em; white-space: nowrap; }
 .header-contact span { margin-left: 10px; color: #dcc79c; }
 .desktop-nav > a { white-space: nowrap; font-size: 12px; letter-spacing: .13em; }
-.header-auth { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.header-auth > a[href="/login"] { color: #f3e8d0; text-decoration: none; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.header-auth { display: flex; align-items: center; gap: 12px; white-space: nowrap; transform: translateX(8px); }
+.header-account-links { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.header-account-links > a { color: #f3e8d0; text-decoration: none; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.header-account-links > span { color: rgba(243,232,208,.65); font-size: 10px; }
 .header-sell { color: #f3e8d0; text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .auth-page { min-height: 80vh; display: grid; place-items: center; padding: 130px 20px 80px; background: #f8f6f1; }
 .auth-panel { width: min(460px,100%); padding: clamp(26px,6vw,52px); background: #fffefa; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(40,35,25,.07); }
