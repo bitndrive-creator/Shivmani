@@ -62,10 +62,10 @@ function StandardIcon({ name }: { name: string }) {
 }
 
 const experiences = [
-  { title: 'Hot Air Balloon', href: '/hospitality', image: '/images/exp-air.jpeg' },
-  { title: 'Wimbledon', href: '/weddings', image: '/images/wimbledon.jpeg' },
-  { title: 'Monaco Grand Prix', href: '/beauty', image: '/images/monaco.jpeg' },
-  { title: 'Haute Couture Week', href: '/curated-partners', image: '/images/haut.jpeg' },
+  { title: 'Hot Air Balloon', category: 'Bespoke Experiences', href: '/hospitality', image: '/images/exp-air.jpeg' },
+  { title: 'Wimbledon', category: 'Sport & Culture', href: '/weddings', image: '/images/wimbledon.jpeg' },
+  { title: 'Monaco Grand Prix', category: 'Motorsport', href: '/beauty', image: '/images/monaco.jpeg' },
+  { title: 'Haute Couture Week', category: 'Fashion', href: '/curated-partners', image: '/images/haut.jpeg' },
 ];
 
 const privateAllocations = [
