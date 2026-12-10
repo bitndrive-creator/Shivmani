@@ -41,7 +41,7 @@ const collectionCategories = [
   { name: 'Rentals', image: '/images/rentals.jpeg', href: '/coming-soon/rentals' },
   { name: 'Signature', image: '/images/signature.jpeg', href: '/coming-soon/signature' },
   { name: 'Watches', image: '/images/watches.jpeg', href: '/jewellery-watches' },
-  { name: 'Yachts, Cruise & More', image: '/images/yachts.jpeg', href: '/coming-soon/jets-yachts' },
+  { name: 'Yachts, Cruise & More', image: '/images/Yachts.jpeg', href: '/coming-soon/jets-yachts' },
 ];
 
 const standards = [
@@ -73,6 +73,13 @@ const privateAllocations = [
   { title: 'Jewellery', image: '/images/pvt-jwell.jpeg', href: '/jewellery-watches' },
   { title: 'Timepieces', image: '/images/pvt-time.jpeg', href: '/jewellery-watches' },
   { title: 'Vintage Collections', image: '/images/pvt-vintag.jpeg', href: '/coming-soon/collectibles' },
+];
+
+const featuredListings = [
+  { title: 'The Arabian Horizon Estate', price: '₹45,00,00,000', location: 'Alibaug, Maharashtra', image: '/images/featured-arabian-horizon-estate.jpg', href: '/real-estate' },
+  { title: 'Rolls-Royce Spectre Two-Tone', price: '₹7,50,00,000', location: 'Mayfair, London · Available for India Import', image: '/images/featured-rolls-royce-spectre.jpg', href: '/automobiles' },
+  { title: 'The Awadh Imperial Polki & Emerald Suite', price: '₹4,85,00,000', location: 'Lucknow & Jaipur, India · Private Viewing in Mumbai / Dubai', image: '/images/featured-awadh-polki-emerald.jpg', href: '/jewellery-watches' },
+  { title: '2024 Bombardier Global 7500', price: '₹5,45,00,00,000', location: 'Al Maktoum International (DWC), Dubai · Ready for Mumbai (BOM) / London (FAB) Positioning', image: '/images/featured-bombardier-global-7500.jpg', href: '/coming-soon/jets-yachts' },
 ];
 
 const heroSlides = [
@@ -212,15 +219,17 @@ export default function HomePage() {
       <div className="masthead-pagination" aria-label="Homepage image slides">{heroSlides.map((slide, index) => <button key={slide.image} type="button" className={index === activeHero ? 'is-active' : ''} onClick={() => transitionHero(index)} aria-label={`Show ${slide.caption}`} aria-pressed={index === activeHero} />)}</div>
     </section>
 
-    <section className="home-intro home-standard" aria-label="The Indian Luxury House difference"><div className="home-standard-copy section-wrap"><h2>Curator of the world&apos;s most exceptional assets</h2><p>Born in India with a borderless vision, ILH connects discerning collectors and global investors with the world&apos;s finest trophy real estate, rare hypercars, haute joaillerie, and bespoke experiences.</p><p>Every asset in our portfolio is vetted for provenance, rarity, and distinction.</p></div><div className="home-standard-grid section-wrap">{standards.map((standard) => <article className="standard-card" key={standard.title}><div className="standard-icon"><StandardIcon name={standard.icon} /></div><h2>{standard.title}</h2><p>{standard.text}</p></article>)}</div></section>
+    <section className="home-intro home-standard" aria-label="The Indian Luxury House difference"><div className="home-standard-copy section-wrap"><h2>Curator of the world&apos;s most exceptional assets</h2><p>Born in India with a borderless vision, ILH connects discerning collectors and global investors with the world&apos;s finest trophy real estate, rare hypercars, haute joaillerie, and bespoke experiences.Every asset in our portfolio is vetted for provenance, rarity, and distinction.</p></div><div className="home-standard-grid section-wrap">{standards.map((standard) => <article className="standard-card" key={standard.title}><div className="standard-icon"><StandardIcon name={standard.icon} /></div><h2>{standard.title}</h2><p>{standard.text}</p></article>)}</div></section>
 
     <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Categories</h2></div><span className="section-index">01 — 20</span></div><div className="house-category-grid">{collectionCategories.map((category, index) => <Link href={category.href} className="house-category-card" aria-label={`Explore ${category.name}`} key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span></div></Link>)}</div></div></section>
+
+    <section className="home-featured"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">A considered selection</p><h2>Featured</h2></div></div><div className="featured-grid">{featuredListings.map((listing) => <Link className="featured-card" href={listing.href} key={listing.title}><div className="featured-image"><Image src={listing.image} alt={listing.title} fill sizes="(max-width: 700px) 88vw, (max-width: 1000px) 45vw, 25vw" style={{ objectFit: 'cover' }} /></div><div className="featured-copy"><p className="featured-price">{listing.price}</p><h3>{listing.title}</h3><p className="featured-location">{listing.location}</p><span className="featured-view">View details <span aria-hidden="true">↗</span></span></div></Link>)}</div></div></section>
 
     <TrendingSection />
 
     <PrivateAllocationsSection />
 
-    <section className="home-experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div><p className="experiences-intro">Thoughtful hospitality and personal moments, selected to reflect the ILH point of view.</p></div><div className="experience-grid">{experiences.map((experience) => <Link href={experience.href} className="experience-card" key={experience.title}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
+    <section className="home-experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div></div><div className="experience-grid">{experiences.map((experience) => <Link href={experience.href} className="experience-card" key={experience.title}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
 
     <section className="home-journal"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Perspectives & discoveries</p><h2>From the journal</h2></div><Link href="/news" className="text-link">All stories <span>↗</span></Link></div>{loading ? <div className="story-loading">A fresh edit is being prepared…</div> : ordered.length ? <div className="story-grid">{ordered.slice(0, 3).map((story, index) => <StoryCard key={story._id} story={story} featured={index === 0} />)}</div> : <div className="story-loading">New stories are on their way. In the meantime, explore the worlds of the house.</div>}</div></section>
 

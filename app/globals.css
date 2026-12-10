@@ -53,7 +53,7 @@ a { color: inherit; }
 .brand-mark span { display: flex; flex-direction: column; text-transform: uppercase; color: #fbf8f0; }
 .brand-mark strong { font-family: var(--font-cormorant), Georgia, serif; font-size: 19px; font-weight: 400; letter-spacing: .2em; line-height: 1; }
 .brand-mark small { margin-top: 5px; font-size: 8px; letter-spacing: .26em; color: #dfca9a; }
-.desktop-nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(20px, 2vw, 32px); height: 100%; flex: 1; min-width: 0; margin-left: auto; margin-right: clamp(10px, 1vw, 16px); overflow: visible; }
+.desktop-nav { display: flex; align-items: center; justify-content: flex-start; gap: clamp(20px, 2vw, 32px); height: 100%; flex: 1; min-width: 0; margin-left: clamp(22px, 3vw, 46px); margin-right: 14px; overflow: visible; }
 .desktop-nav > a, .nav-categories > button { padding: 8px 0; border: 0; background: none; color: rgba(255,255,255,.9); text-decoration: none; text-transform: uppercase; font-size: 12px; letter-spacing: .13em; cursor: pointer; transition: color .2s; }
 .desktop-nav > a:hover, .desktop-nav > a.is-current, .nav-categories > button:hover { color: #e4d0a5; }
 .nav-categories { position: relative; height: 100%; display: flex; align-items: center; }
@@ -66,10 +66,13 @@ a { color: inherit; }
 .header-contact { color: #f3e8d0; border: 1px solid rgba(231,216,185,.52); padding: 12px 15px; text-decoration: none; font-size: 9px; text-transform: uppercase; letter-spacing: .13em; white-space: nowrap; }
 .header-contact span { margin-left: 10px; color: #dcc79c; }
 .desktop-nav > a { white-space: nowrap; font-size: 12px; letter-spacing: .13em; }
-.header-auth { display: flex; align-items: center; gap: 12px; white-space: nowrap; transform: translateX(8px); }
-.header-account-links { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-.header-account-links > a { color: #f3e8d0; text-decoration: none; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.header-account-links > span { color: rgba(243,232,208,.65); font-size: 10px; }
+.header-auth { display: flex; align-items: center; gap: 12px; white-space: nowrap; transform: translateX(-12px); }
+.header-account-links { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 9px 15px; border: 1px solid rgba(255,255,255,.78); border-radius: 999px; color: #fff; }
+.header-account-links svg { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.header-account-links > a { color: inherit; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .01em; text-transform: none; }
+.header-account-links > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.header-account-links > .auth-or { color: currentColor; opacity: .75; font-size: 12px; }
+.site-header.is-scrolled .header-account-links, .site-header-light .header-account-links { color: #282722; border-color: rgba(40,39,34,.65); }
 .header-sell { color: #f3e8d0; text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .auth-page { min-height: 80vh; display: grid; place-items: center; padding: 130px 20px 80px; background: #f8f6f1; }
 .auth-panel { width: min(460px,100%); padding: clamp(26px,6vw,52px); background: #fffefa; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(40,35,25,.07); }
@@ -131,6 +134,19 @@ a { color: inherit; }
 .standard-card h2 { margin: 0 0 27px; color: #202020; font: 600 clamp(15px,1.2vw,19px)/1.25 var(--font-jost), Arial, sans-serif; }
 .standard-card p { max-width: 310px; margin: auto 0 0; color: #383838; font-size: 14px; line-height: 1.65; }
 .home-categories { padding-top: 82px; padding-bottom: 90px; background-color: #f3efe7; background-image: radial-gradient(ellipse at 92% 16%, rgba(255,255,255,.55), transparent 38%), repeating-linear-gradient(0deg, rgba(71,63,47,.012) 0, rgba(71,63,47,.012) 1px, transparent 1px, transparent 5px); }
+.home-featured { padding: 78px 0 88px; background: #fffefa; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.featured-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+.featured-card { display: flex; min-width: 0; flex-direction: column; color: var(--foreground); text-decoration: none; }
+.featured-image { position: relative; aspect-ratio: 1.42; overflow: hidden; background: #e9e6df; }
+.featured-image img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.featured-card:hover .featured-image img { transform: scale(1.035); }
+.featured-copy { padding: 17px 2px 0; }
+.featured-price { margin: 0 0 8px; color: var(--foreground); font: 500 17px/1.2 var(--font-jost),Arial,sans-serif; }
+.featured-copy h3 { margin: 0 0 7px; font: 400 23px/1.08 var(--font-cormorant),Georgia,serif; }
+.featured-location { min-height: 44px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.featured-view { display: inline-flex; gap: 10px; margin-top: 14px; padding-bottom: 5px; border-bottom: 1px solid var(--gold-soft); color: #62563d; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+.featured-view span { transition: transform .2s ease; }
+.featured-card:hover .featured-view span { transform: translate(2px,-2px); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
 .section-heading h2 { font-size: clamp(32px, 4vw, 50px); }
 .section-index { color: #9a9387; font: 14px var(--font-cormorant), Georgia, serif; }
@@ -561,6 +577,7 @@ main:not(.home-page):not(.property-page):not(.house-category-page):not(.auth-pag
   .story-card-featured { grid-column: 1 / -1; }
   .story-card-featured .story-image { aspect-ratio: 2.05; }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 34vw, 330px); }
+  .featured-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 14px; }
   .category-tile-7 { grid-column: 1 / -1; width: 50%; justify-self: center; }
   .home-standard-grid, .allocation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   .experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -595,6 +612,9 @@ main:not(.home-page):not(.property-page):not(.house-category-page):not(.auth-pag
   .home-intro-inner .eyebrow { padding: 0; }
   .home-intro-inner > p:last-child { margin-top: 3px; }
   .home-categories { padding-top: 60px; padding-bottom: 65px; }
+  .home-featured { padding: 58px 0 64px; }
+  .featured-grid { gap: 22px 12px; }
+  .featured-copy h3 { font-size: 21px; }
   .home-standard { padding-top: 58px; padding-bottom: 62px; }
   .home-standard-copy { margin-bottom: 27px; }
   .home-standard-copy p { font-size: 13px; }
