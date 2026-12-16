@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PROPERTIES, formatIndianNumber, type LuxuryProperty } from '@/lib/properties';
 import { TRENDING_DEMO_LISTINGS } from '@/data/trending-demo-listings';
 import PropertyCard from './_components/PropertyCard';
@@ -30,12 +30,16 @@ const demoProperties: MarketplaceProperty[] = TRENDING_DEMO_LISTINGS.map((listin
 const marketplaceProperties: MarketplaceProperty[] = [...PROPERTIES, ...demoProperties];
 
 const initialFilters = {
-  location: '', minPrice: '', maxPrice: '', type: '', bedrooms: '',
+  location: '', country: '', minPrice: '', maxPrice: '', type: '', bedrooms: '',
   minArea: '', maxArea: '', sort: 'curated',
 };
 
 export default function RealEstatePage() {
   const [filters, setFilters] = useState(initialFilters);
+  useEffect(() => {
+    const country = new URLSearchParams(window.location.search).get('country');
+    if (country === 'India') setFilters((current) => ({ ...current, country }));
+  }, []);
   const types = useMemo(() => [...new Set(marketplaceProperties.map((property) => property.type))].sort(), []);
   const bedroomCounts = useMemo(() => [...new Set(marketplaceProperties.flatMap((property) => property.bedrooms === null ? [] : [property.bedrooms]))].sort((a, b) => a - b), []);
 
@@ -48,13 +52,14 @@ export default function RealEstatePage() {
 
     const matching = marketplaceProperties.filter((property) => {
       const matchesLocation = !search || `${property.location} ${property.name}`.toLocaleLowerCase().includes(search);
+      const matchesCountry = !filters.country || filters.country === 'India';
       const matchesType = !filters.type || property.type === filters.type;
       const matchesBedrooms = !filters.bedrooms || property.bedrooms === Number(filters.bedrooms);
       const matchesPrice = (minPrice === null || (property.priceCrore !== null && property.priceCrore >= minPrice))
         && (maxPrice === null || (property.priceCrore !== null && property.priceCrore <= maxPrice));
       const matchesArea = (minArea === null || (property.areaSqFt !== null && property.areaSqFt >= minArea))
         && (maxArea === null || (property.areaSqFt !== null && property.areaSqFt <= maxArea));
-      return matchesLocation && matchesType && matchesBedrooms && matchesPrice && matchesArea;
+      return matchesCountry && matchesLocation && matchesType && matchesBedrooms && matchesPrice && matchesArea;
     });
 
     if (filters.sort === 'price-low') matching.sort((a, b) => (a.priceCrore ?? Infinity) - (b.priceCrore ?? Infinity));
@@ -71,6 +76,8 @@ export default function RealEstatePage() {
       <div className="property-hero-copy"><p className="eyebrow">Indian Luxury House · Property</p><h1>Exceptional<br /><em>addresses.</em></h1><p>A curated collection of remarkable homes and residences across India.</p><a className="button button-light" href="#properties">Explore properties <span>↓</span></a></div>
       <div className="property-hero-caption">Category image · property imagery may vary by listing</div>
     </section>
+
+    <section className="market-countries" id="top-countries" aria-label="Browse real estate by country"><div className="section-wrap market-countries-inner"><div><p className="eyebrow">Explore by destination</p><h2>Top countries</h2></div><label className="market-country-select"><span className="sr-only">Choose a country</span><select value={filters.country} onChange={(event) => updateFilter('country', event.target.value)} aria-label="Top countries"><option value="">All destinations</option><option value="India">India · Available properties</option><option value="United Arab Emirates" disabled>United Arab Emirates · Coming soon</option><option value="United Kingdom" disabled>United Kingdom · Coming soon</option><option value="France" disabled>France · Coming soon</option><option value="Italy" disabled>Italy · Coming soon</option><option value="United States" disabled>United States · Coming soon</option></select><span aria-hidden="true">⌄</span></label></div></section>
 
     <section className="market-intro section-wrap" id="properties"><div><p className="eyebrow">The property marketplace</p><h2>Find your next address.</h2></div><p>Browse the available collection and refine it using the listing details currently on file. Ask us for further information about any residence.</p></section>
 

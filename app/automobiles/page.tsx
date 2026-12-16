@@ -85,7 +85,7 @@ function ILHLogo({ size = 36 }: { size?: number }) {
 }
 
 // ── LAUNCH CARD — No Link, No Enquire ─────────────────────────
-function LaunchCard({ car, big = false }: { car: typeof LAUNCHES[0]; big?: boolean }) {
+function LaunchCard({ car, big = false, anchorId }: { car: typeof LAUNCHES[0]; big?: boolean; anchorId?: string }) {
   const [hov, setHov] = useState(false);
 
   const tagColor = car.tag === 'Hybrid' || car.tag === 'New Launch' || car.tag === 'Track Ready' || car.tag === 'New Arrival'
@@ -99,6 +99,7 @@ function LaunchCard({ car, big = false }: { car: typeof LAUNCHES[0]; big?: boole
   return (
     // ✅ div instead of Link — no navigation on click
     <div
+      id={anchorId}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       style={{ display: 'block', background: '#0F0F0F', border: `1px solid rgba(201,168,76,${hov ? '0.35' : '0.1'})`, transition: 'all .3s', boxShadow: hov ? '0 12px 40px rgba(0,0,0,0.3)' : 'none', cursor: 'default' }}
@@ -245,6 +246,7 @@ export default function AutomobilesPage() {
   const [activeSegment, setActiveSegment] = useState('All');
   const segments = ['All', 'Cars', 'Bikes'];
   const filtered = activeSegment === 'All' ? LAUNCHES : LAUNCHES.filter(c => c.segment === activeSegment);
+  const newToMarket = filtered.filter(car => car.tag === 'New Launch' || car.tag === 'New Arrival');
 
   const [editorialPosts, setEditorialPosts] = useState<Post[]>([]);
   const [editorialLoading, setEditorialLoading] = useState(true);
@@ -301,6 +303,9 @@ export default function AutomobilesPage() {
         {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase()}
       </span> */}
     </div>
+    <nav aria-label="Bikes and cars sections" style={{ display:'flex', flexWrap:'wrap', gap:10, marginTop:24 }}>
+      {[['Featured','#featured'],['Trending','#trending'],['New to the Market','#new-to-market'],['Popular Searches','#popular-searches']].map(([label,href]) => <a key={label} href={href} style={{ padding:'10px 14px', border:'1px solid rgba(255,255,255,.48)', color:'#fff', textDecoration:'none', textTransform:'uppercase', fontSize:9, letterSpacing:'.13em', background:'rgba(15,15,15,.24)' }}>{label}</a>)}
+    </nav>
     {/* <p style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(40,39,34,0.4)', marginBottom: 0 }}>· Luxury Automobiles India</p> */}
   </div>
 </section>
@@ -395,15 +400,15 @@ export default function AutomobilesPage() {
 
 
         {/* ══ NEW LAUNCHES ══════════════════════════════════════ */}
-        <section id="new-launches" style={{ background: '#F7F4ED', padding: '88px 32px', borderBottom: '1px solid rgba(201,168,76,0.1)' }}>
+        <section id="featured" style={{ background: '#F7F4ED', padding: '88px 32px', borderBottom: '1px solid rgba(201,168,76,0.1)', scrollMarginTop: 90 }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 40 }}>
               <div>
-                <p style={{ fontSize: 15, letterSpacing: '0.42em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 12 }}>Cars & Bikes</p>
-                <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(26px,3.5vw,44px)', fontWeight: 300, color: '#282722', letterSpacing: '0.02em' }}>New Launches</h2>
+                <p style={{ fontSize: 15, letterSpacing: '0.42em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 12 }}>Curated for ILH</p>
+                <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(26px,3.5vw,44px)', fontWeight: 300, color: '#282722', letterSpacing: '0.02em' }}>Featured</h2>
                 <div style={{ width: 56, height: 1, background: 'linear-gradient(90deg,#C9A84C,transparent)', marginTop: 18 }} />
               </div>
-              <Link href="/automobiles/all" className="ilh-view-all" style={{ color: '#C9A84C' }}>View All →</Link>
+              <a href="#trending" className="ilh-view-all" style={{ color: '#C9A84C' }}>Explore the collection →</a>
             </div>
 
             <div style={{ display: 'flex', gap: 0, marginBottom: 36, borderBottom: '1px solid rgba(201,168,76,0.1)', width: 'fit-content' }}>
@@ -417,13 +422,32 @@ export default function AutomobilesPage() {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16, marginBottom: 16 }} className="ilh-auto-launches">
-              {filtered.slice(0, 2).map(c => <LaunchCard key={c.slug} car={c} big />)}
+              {filtered.slice(0, 2).map(c => <LaunchCard key={c.slug} car={c} big anchorId={`launch-${c.slug}`} />)}
             </div>
-            {filtered.length > 2 && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16 }} className="ilh-auto-launches">
-                {filtered.slice(2).map(c => <LaunchCard key={c.slug} car={c} />)}
-              </div>
-            )}
+          </div>
+        </section>
+
+        <section id="trending" style={{ background:'#fffefa', padding:'78px 32px', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
+          <div style={{ maxWidth:1280, margin:'0 auto' }}>
+            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>A closer look</p>
+            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,3.5vw,44px)', fontWeight:300, color:'#282722', margin:'0 0 32px' }}>Trending</h2>
+            {filtered.length > 2 ? <div style={{ display:'grid', gridTemplateColumns:'repeat(3,minmax(0,1fr))', gap:16 }} className="ilh-auto-launches">{filtered.slice(2).map(car => <LaunchCard key={car.slug} car={car} anchorId={`launch-${car.slug}`} />)}</div> : <p style={{ color:'#77736a', fontSize:13 }}>More selections are being curated for this collection.</p>}
+          </div>
+        </section>
+
+        <section id="new-to-market" style={{ background:'#F7F4ED', padding:'78px 32px', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
+          <div style={{ maxWidth:1280, margin:'0 auto' }}>
+            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>Recently introduced</p>
+            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,3.5vw,44px)', fontWeight:300, color:'#282722', margin:'0 0 32px' }}>New to the Market</h2>
+            {newToMarket.length ? <div style={{ display:'grid', gridTemplateColumns:'repeat(2,minmax(0,1fr))', gap:16 }} className="ilh-auto-launches">{newToMarket.map(car => <LaunchCard key={car.slug} car={car} />)}</div> : <p style={{ color:'#77736a', fontSize:13 }}>No new-to-market selections are listed for this view yet.</p>}
+          </div>
+        </section>
+
+        <section id="popular-searches" style={{ background:'#fffefa', padding:'72px 32px', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
+          <div style={{ maxWidth:1280, margin:'0 auto' }}>
+            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>Explore by marque or model</p>
+            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,3.5vw,44px)', fontWeight:300, color:'#282722', margin:'0 0 26px' }}>Popular Searches</h2>
+            <div style={{ display:'flex', flexWrap:'wrap', gap:10 }}>{LAUNCHES.map(car => <a key={car.slug} href={`#launch-${car.slug}`} style={{ padding:'11px 16px', color:'#37342d', background:'#faf8f3', border:'1px solid rgba(54,49,39,.16)', textDecoration:'none', fontSize:11, letterSpacing:'.04em' }}>{car.brand} · {car.name}</a>)}</div>
           </div>
         </section>
 

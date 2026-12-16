@@ -82,7 +82,7 @@ function SMLogo({ size = 36, gold = '#C9A84C' }: { size?: number; gold?: string 
 function BridalCard({ item }: { item: typeof BRIDAL_COLLECTIONS[0] }) {
   const [hov, setHov] = useState(false);
   return (
-    <div style={{ position:'relative', overflow:'hidden', cursor:'default' }}
+    <div id={`bridal-${item.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`} style={{ position:'relative', overflow:'hidden', cursor:'default' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
     >
       <div style={{ position:'relative', paddingBottom:'130%', background:'#111' }}>
@@ -105,7 +105,7 @@ function BridalCard({ item }: { item: typeof BRIDAL_COLLECTIONS[0] }) {
 function BrandCard({ brand }: { brand: Brand }) {
   const [hov, setHov] = useState(false);
   return (
-    <div
+    <div id={`brand-${brand.slug}`}
       style={{ display:'block', background: hov ? '#111' : '#0D0D0D', border: hov ? '1px solid rgba(201,168,76,0.35)' : '1px solid rgba(255,255,255,0.06)', transition:'all .3s', overflow:'hidden', cursor:'default' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
     >
@@ -132,7 +132,7 @@ function WatchCard({ watch, idx }: { watch: WatchSpotlight; idx: number }) {
   const [hov, setHov] = useState(false);
   const isEven = idx % 2 === 0;
   return (
-    <div
+    <div id={`watch-${watch.slug}`}
       style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:0, background:'#0A0A0A', borderWidth:1, borderStyle:'solid', borderColor:hov ? 'rgba(201,168,76,0.2)' : 'rgba(255,255,255,0.05)', overflow:'hidden', transition:'border-color .3s' }}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       className="watch-row"
@@ -281,10 +281,9 @@ export default function JewelleryWatchesPage() {
             <p style={{ fontFamily:'Georgia,serif', fontSize:'clamp(16px,2vw,22px)', color:'rgba(40,39,34,0.65)', fontWeight:300, fontStyle:'italic', letterSpacing:'0.04em', marginBottom:36 }}>
               Timeless assets. Enduring style.
             </p>
-            <div style={{ display:'flex', gap:16, flexWrap:'wrap' }}>
-              <a href="#bridal" className="jwl-cta-primary">Explore Bridal</a>
-              <a href="#watches" className="jwl-cta-secondary">Watch Spotlights</a>
-            </div>
+            <nav aria-label="Jewellery and watches sections" style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
+              {[['Featured','#featured'],['Trending','#trending'],['New to the Market','#new-to-market'],['Popular Searches','#popular-searches']].map(([label,href]) => <a key={label} href={href} className="jwl-cta-secondary">{label}</a>)}
+            </nav>
           </div>
 
           <div style={{ position:'absolute', bottom:36, right:40, zIndex:10, display:'flex', flexDirection:'column', alignItems:'center', gap:10 }}>
@@ -318,23 +317,18 @@ export default function JewelleryWatchesPage() {
 
         {/* ══ INTRO STRIP ═════════════════════════════════════════ */}
         <div style={{ background:'#F7F4ED', borderTop:'1px solid rgba(201,168,76,0.12)', borderBottom:'1px solid rgba(201,168,76,0.12)' }}>
-          <div style={{ maxWidth:1400, margin:'0 auto', padding:'32px 40px', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:20 }}>
-            {['Bridal Jewellery','Fine Jewellery Brands','Watch Spotlights','Heritage Stories'].map((label, i) => (
-              <div key={i} style={{ display:'flex', alignItems:'center', gap:12 }}>
-                {i > 0 && <div style={{ width:1, height:20, background:'rgba(201,168,76,0.15)' }} />}
-                <span style={{ fontSize:10, letterSpacing:'0.2em', textTransform:'uppercase', color:'rgba(201,168,76,0.5)' }}>{label}</span>
-              </div>
-            ))}
-          </div>
+          <nav aria-label="Browse jewellery and watches" style={{ maxWidth:1400, margin:'0 auto', padding:'22px 40px', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:16 }}>
+            {[['Featured','#featured'],['Trending','#trending'],['New to the Market','#new-to-market'],['Popular Searches','#popular-searches']].map(([label,href]) => <a key={label} href={href} style={{ color:'#5e574a', textDecoration:'none', fontSize:10, letterSpacing:'.16em', textTransform:'uppercase' }}>{label}</a>)}
+          </nav>
         </div>
 
         {/* ══ BRIDAL JEWELLERY ════════════════════════════════════ */}
-        <section id="bridal" style={{ padding:'96px 0 80px' }}>
+        <section id="featured" style={{ padding:'96px 0 80px', scrollMarginTop:90 }}>
           <div style={{ maxWidth:1400, margin:'0 auto', padding:'0 40px' }}>
             <div style={{ display:'grid', gridTemplateColumns:'1fr auto', alignItems:'flex-end', marginBottom:48, borderBottom:'1px solid rgba(255,255,255,0.06)', paddingBottom:24 }}>
               <div>
                 <p style={{ fontSize:15, letterSpacing:'0.38em', textTransform:'uppercase', color:'rgba(201,168,76,0.5)', marginBottom:10 }}>For the Bride</p>
-                <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,52px)', fontWeight:300, color:'#fff', letterSpacing:'0.01em', margin:0 }}>Bridal Jewellery</h2>
+                <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,52px)', fontWeight:300, color:'#fff', letterSpacing:'0.01em', margin:0 }}>Featured · Bridal Jewellery</h2>
               </div>
               <a href="#brands" className="jwl-section-btn">View All →</a>
             </div>
@@ -345,30 +339,46 @@ export default function JewelleryWatchesPage() {
         </section>
 
         {/* ══ FINE JEWELLERY BRANDS ═══════════════════════════════ */}
-        <section id="brands" style={{ padding:'80px 0', background:'#F7F4ED' }}>
+        <section id="trending" style={{ padding:'80px 0', background:'#F7F4ED', scrollMarginTop:90 }}>
           <div style={{ maxWidth:1400, margin:'0 auto', padding:'0 40px' }}>
+            <span id="brands" />
             <div style={{ display:'grid', gridTemplateColumns:'1fr auto', alignItems:'flex-end', marginBottom:48, borderBottom:'1px solid rgba(255,255,255,0.05)', paddingBottom:24 }}>
               <div>
                 <p style={{ fontSize:15, letterSpacing:'0.38em', textTransform:'uppercase', color:'rgba(201,168,76,0.5)', marginBottom:10 }}>The Maisons</p>
-                <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,52px)', fontWeight:300, color:'#fff', letterSpacing:'0.01em', margin:0 }}>Fine Jewellery Brands</h2>
+                <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,52px)', fontWeight:300, color:'#fff', letterSpacing:'0.01em', margin:0 }}>Trending · Fine Jewellery Brands</h2>
               </div>
               <a href="#watches" className="jwl-section-btn">All Brands →</a>
             </div>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16 }} className="jwl-brands-grid">
               {FINE_BRANDS.map(b => <BrandCard key={b.slug} brand={b} />)}
             </div>
+            <div id="watches" style={{ marginTop:72, scrollMarginTop:90 }}>
+              <div style={{ marginBottom:32, borderBottom:'1px solid rgba(255,255,255,0.06)', paddingBottom:20 }}>
+                <p style={{ fontSize:13, letterSpacing:'0.32em', textTransform:'uppercase', color:'rgba(201,168,76,0.5)', marginBottom:10 }}>Horological Excellence</p>
+                <h3 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(25px,3.5vw,42px)', fontWeight:300, color:'#fff', margin:0 }}>Trending Timepieces</h3>
+              </div>
+              <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
+                {WATCH_SPOTLIGHTS.map((w, i) => <WatchCard key={w.slug} watch={w} idx={i} />)}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ══ WATCH SPOTLIGHTS ════════════════════════════════════ */}
-        <section id="watches" style={{ padding:'96px 0 80px', background:'#F7F4ED' }}>
-          <div style={{ maxWidth:1400, margin:'0 auto', padding:'0 40px' }}>
-            <div style={{ marginBottom:56, borderBottom:'1px solid rgba(255,255,255,0.06)', paddingBottom:24 }}>
-              <p style={{ fontSize:15, letterSpacing:'0.38em', textTransform:'uppercase', color:'rgba(201,168,76,0.5)', marginBottom:10 }}>Horological Excellence</p>
-              <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,52px)', fontWeight:300, color:'#fff', letterSpacing:'0.01em', margin:0 }}>Watch Spotlights</h2>
-            </div>
-            <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
-              {WATCH_SPOTLIGHTS.map((w, i) => <WatchCard key={w.slug} watch={w} idx={i} />)}
+        <section id="new-to-market" style={{ padding:'76px 24px', background:'#fffefa', borderTop:'1px solid rgba(54,49,39,.1)', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
+          <div style={{ maxWidth:1200, margin:'0 auto', textAlign:'center' }}>
+            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>Recently introduced</p>
+            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,48px)', fontWeight:300, color:'#282722', margin:'0 0 14px' }}>New to the Market</h2>
+            <p style={{ maxWidth:560, margin:'0 auto', color:'#77736a', fontSize:13, lineHeight:1.8 }}>Newly available jewellery and timepiece listings have not been supplied yet. This section will feature them when confirmed inventory is ready.</p>
+          </div>
+        </section>
+
+        <section id="popular-searches" style={{ padding:'72px 24px', background:'#F7F4ED', scrollMarginTop:90 }}>
+          <div style={{ maxWidth:1200, margin:'0 auto' }}>
+            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>Explore the maisons and collections</p>
+            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,4vw,48px)', fontWeight:300, color:'#282722', margin:'0 0 26px' }}>Popular Searches</h2>
+            <div style={{ display:'flex', flexWrap:'wrap', gap:10 }}>
+              {FINE_BRANDS.map(brand => <a key={brand.slug} href={`#brand-${brand.slug}`} style={{ padding:'11px 16px', color:'#37342d', background:'#fffefa', border:'1px solid rgba(54,49,39,.16)', textDecoration:'none', fontSize:11 }}>{brand.name}</a>)}
+              {WATCH_SPOTLIGHTS.map(watch => <a key={watch.slug} href={`#watch-${watch.slug}`} style={{ padding:'11px 16px', color:'#37342d', background:'#fffefa', border:'1px solid rgba(54,49,39,.16)', textDecoration:'none', fontSize:11 }}>{watch.brand} · {watch.name}</a>)}
             </div>
           </div>
         </section>
