@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { CAR_POPULAR_MAKES, CAR_POPULAR_MODELS } from '../../data/marketplace-navigation';
 
 const NAV_LINKS = [
   { label: 'Home',                href: '/'                  },
@@ -25,7 +26,7 @@ const LAUNCHES = [
   { slug: 'bentley-bentayga-ewb-india',   type: 'Ultra Luxury SUV',  segment: 'Cars',  name: 'Bentley Bentayga EWB',   brand: 'Bentley',      price: '₹5.25 Cr onwards',  power: '542 bhp',   img: '/images/automobiles.jpg',    tag: 'New Arrival', highlight: 'Extended wheelbase, rear sanctuary' },
   { slug: 'lamborghini-urus-se-india',    type: 'Super SUV',         segment: 'Cars',  name: 'Lamborghini Urus SE',    brand: 'Lamborghini',  price: '₹4.18 Cr onwards',  power: '789 bhp',   img: '/images/placeholder-car.jpg',tag: 'Hybrid',      highlight: 'Plug-in hybrid super SUV'           },
   { slug: 'ferrari-roma-spider-india',    type: 'Grand Tourer',      segment: 'Cars',  name: 'Ferrari Roma Spider',    brand: 'Ferrari',      price: '₹4.02 Cr onwards',  power: '620 bhp',   img: '/images/automobiles.jpg',    tag: 'Limited',     highlight: 'Open-top Italian perfection'        },
-  { slug: 'ducati-panigale-v4-sp2',       type: 'Superbike',         segment: 'Bikes', name: 'Ducati Panigale V4 SP2', brand: 'Ducati',       price: '₹64.98 L onwards',  power: '215.5 bhp', img: '/images/Rolls-Royce.jpg',    tag: 'Track Ready', highlight: 'Track-derived performance'          },
+  { slug: 'ducati-panigale-v4-sp2',       type: 'Superbike',         segment: 'Bikes', name: 'Ducati Panigale V4 SP2', brand: 'Ducati',       price: '₹64.98 L onwards',  power: '215.5 bhp', img: '/images/bike.jpeg',          tag: 'Track Ready', highlight: 'Track-derived performance'          },
 ];
 
 const DEALERS = [
@@ -84,65 +85,27 @@ function ILHLogo({ size = 36 }: { size?: number }) {
   );
 }
 
-// ── LAUNCH CARD — No Link, No Enquire ─────────────────────────
-function LaunchCard({ car, big = false, anchorId }: { car: typeof LAUNCHES[0]; big?: boolean; anchorId?: string }) {
-  const [hov, setHov] = useState(false);
-
-  const tagColor = car.tag === 'Hybrid' || car.tag === 'New Launch' || car.tag === 'Track Ready' || car.tag === 'New Arrival'
-    ? '#FAFAF8' : '#0A0A0A';
-  const tagBg = car.tag === 'Limited'
-    ? 'rgba(180,50,50,0.85)'
-    : car.tag === 'Hybrid'
-    ? 'rgba(42,122,106,0.9)'
-    : 'rgba(201,168,76,0.9)';
+function LaunchCard({ car, carousel = false, anchorId }: { car: typeof LAUNCHES[0]; carousel?: boolean; anchorId?: string }) {
+  const [saved, setSaved] = useState(false);
+  const query = `/automobiles?search=${encodeURIComponent(car.name)}#featured`;
 
   return (
-    // ✅ div instead of Link — no navigation on click
-    <div
-      id={anchorId}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{ display: 'block', background: '#0F0F0F', border: `1px solid rgba(201,168,76,${hov ? '0.35' : '0.1'})`, transition: 'all .3s', boxShadow: hov ? '0 12px 40px rgba(0,0,0,0.3)' : 'none', cursor: 'default' }}
-    >
-      <div style={{ position: 'relative', paddingBottom: big ? '55%' : '62%', overflow: 'hidden', background: '#1A1A1A' }}>
-        <Image src={car.img} alt={car.name} fill
-          style={{ objectFit: 'cover', transition: 'transform .8s ease', transform: hov ? 'scale(1.06)' : 'scale(1)' }}
-          sizes={big ? '50vw' : '33vw'}
-          onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-        />
-        <div style={{ position: 'absolute', inset: 0, background: hov ? 'rgba(0,0,0,0.15)' : 'rgba(0,0,0,0.08)', transition: 'background .4s' }} />
-        <div style={{ position: 'absolute', top: 14, left: 14 }}>
-          <span style={{ fontSize: 8, letterSpacing: '0.2em', textTransform: 'uppercase', color: car.segment === 'Bikes' ? '#DFC27A' : '#C9A84C', background: 'rgba(10,10,10,0.88)', padding: '5px 10px', border: `1px solid ${car.segment === 'Bikes' ? 'rgba(223,192,122,0.4)' : 'rgba(201,168,76,0.3)'}` }}>
-            {car.segment}
-          </span>
-        </div>
-        <div style={{ position: 'absolute', top: 14, right: 14 }}>
-          <span style={{ fontSize: 8, letterSpacing: '0.16em', textTransform: 'uppercase', color: tagColor, background: tagBg, padding: '5px 10px' }}>
-            {car.tag}
-          </span>
-        </div>
-        <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '14px 18px', background: 'linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 100%)' }}>
-          <p style={{ fontSize: 15, color: 'rgba(201,168,76,0.6)', letterSpacing: '0.16em', textTransform: 'uppercase' }}>{car.highlight}</p>
-        </div>
+    <article id={anchorId} className={carousel ? 'trending-listing-card auto-listing-card' : 'featured-card auto-featured-card'}>
+      <div className={carousel ? 'trending-listing-image' : 'featured-image'}>
+        <Image src={car.img} alt={`${car.name} ${car.segment.toLowerCase()}`} fill sizes={carousel ? '(max-width: 700px) 82vw, 20vw' : '(max-width: 700px) 90vw, 25vw'} style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.opacity = '0'; }} />
+        <span className="trending-category-tag">{car.segment}</span>
+        <span className="trending-listing-badge">{car.tag}</span>
+        {carousel && <button className={`trending-favourite${saved ? ' is-saved' : ''}`} type="button" aria-label={saved ? `Remove ${car.name} from saved vehicles` : `Save ${car.name}`} aria-pressed={saved} onClick={() => setSaved((value) => !value)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg></button>}
+        {!carousel && <span className="auto-image-caption">{car.highlight}</span>}
       </div>
-      <div style={{ padding: '20px 22px 24px' }}>
-        <div style={{ width: hov ? 36 : 18, height: 1, background: '#C9A84C', marginBottom: 12, transition: 'width .35s ease' }} />
-        <p style={{ fontSize: 15, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.5)', marginBottom: 5 }}>{car.brand}</p>
-        <h3 style={{ fontFamily: 'Georgia,serif', fontSize: big ? 21 : 18, fontWeight: 400, color: '#282722', marginBottom: 6, letterSpacing: '0.02em', lineHeight: 1.25 }}>{car.name}</h3>
-        <p style={{ fontSize: 10, color: 'rgba(40,39,34,0.35)', marginBottom: 16, letterSpacing: '0.06em' }}>{car.type}</p>
-        <div style={{ display: 'flex', gap: 20, marginBottom: 18, paddingBottom: 16, borderBottom: '1px solid rgba(201,168,76,0.08)' }}>
-          <div>
-            <p style={{ fontSize: 8, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.3)', marginBottom: 3 }}>Power</p>
-            <p style={{ fontSize: 12, color: 'rgba(40,39,34,0.65)', letterSpacing: '0.04em' }}>{car.power}</p>
-          </div>
-        </div>
-        {/* ✅ Enquire button removed — sirf price */}
-        <div>
-          <p style={{ fontSize: 8, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.3)', marginBottom: 3 }}>Starting from</p>
-          <p style={{ fontFamily: 'Georgia,serif', fontSize: 18, color: '#C9A84C', letterSpacing: '0.02em' }}>{car.price}</p>
-        </div>
+      <div className={carousel ? 'trending-listing-copy' : 'featured-copy'}>
+        <p className={carousel ? 'trending-demo-price' : 'featured-price'}>{car.price}</p>
+        <p className="auto-card-brand">{car.brand}</p>
+        <h3>{car.name}</h3>
+        <p className={carousel ? 'trending-listing-location auto-card-specs' : 'featured-location auto-card-specs'}>{car.type}<span aria-hidden="true"> · </span>{car.power}</p>
+        <Link className={carousel ? 'trending-details-link' : 'featured-view'} href={query}>View details <span aria-hidden="true">↗</span></Link>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -185,6 +148,7 @@ function EditorialCard({ post, big = false }: { post: Post; big?: boolean }) {
   // ✅ coverImage from API, fallback to category default
   const imgSrc = getImg(post.coverImage, post.category);
   const postUrl = `/${THIS_CAT_SLUG}/${post.slug}`;
+  const authorName = /manish\s+tharwani/i.test(post.author.trim()) ? '' : post.author;
 
   const formatDate = (iso: string) => {
     try { return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
@@ -208,17 +172,17 @@ function EditorialCard({ post, big = false }: { post: Post; big?: boolean }) {
             {post.category}
           </span>
         </div>
-        <div style={{ padding: big ? '24px 26px 28px' : '18px 20px 22px' }}>
+        <div className="editorial-card-copy" style={{ padding: big ? '24px 26px 28px' : '18px 20px 22px' }}>
           <div style={{ width: hov ? 38 : 18, height: 1, background: '#C9A84C', marginBottom: 14, transition: 'width .35s' }} />
-          <h3 style={{ fontFamily: 'Georgia,serif', fontWeight: 400, fontSize: big ? 21 : 17, lineHeight: 1.4, color: hov ? '#8B6914' : '#1A1A1A', marginBottom: 10, transition: 'color .25s', letterSpacing: '0.01em', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          <h3 style={{ fontFamily: 'Georgia,serif', fontWeight: 400, fontSize: big ? 21 : 17, lineHeight: 1.4, color: '#171714', marginBottom: 10, transition: 'color .25s', letterSpacing: '0.01em', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {post.title}
           </h3>
           <p style={{ fontSize: 16, color: '#6B6560', lineHeight: 1.75, marginBottom: 16, fontWeight: 300, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
             {post.excerpt}
           </p>
           <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(201,168,76,0.1)', paddingTop: 12 }}>
-            <span style={{ fontSize: 15, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#C9A84C', fontWeight: 500 }}>{post.author}</span>
-            <span style={{ fontSize: 15, color: 'rgba(107,101,88,0.45)' }}>{formatDate(post.createdAt)} · {post.readTime} min</span>
+            {authorName && <span style={{ fontSize: 15, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#25231e', fontWeight: 500 }}>{authorName}</span>}
+            <span style={{ fontSize: 15, color: '#5a564e' }}>{formatDate(post.createdAt)} · {post.readTime} min</span>
           </div>
         </div>
       </div>
@@ -244,14 +208,25 @@ function EditorialSkeleton({ big = false }: { big?: boolean }) {
 // ── AUTOMOBILES PAGE ───────────────────────────────────────────
 export default function AutomobilesPage() {
   const [activeSegment, setActiveSegment] = useState('All');
+  const [searchTerm, setSearchTerm] = useState('');
+  const trendingRailRef = useRef<HTMLDivElement>(null);
+  const newRailRef = useRef<HTMLDivElement>(null);
   const segments = ['All', 'Cars', 'Bikes'];
-  const filtered = activeSegment === 'All' ? LAUNCHES : LAUNCHES.filter(c => c.segment === activeSegment);
-  const newToMarket = filtered.filter(car => car.tag === 'New Launch' || car.tag === 'New Arrival');
+  const segmentFiltered = activeSegment === 'All' ? LAUNCHES : LAUNCHES.filter(c => c.segment === activeSegment);
+  const filtered = segmentFiltered.filter((car) => !searchTerm || `${car.brand} ${car.name} ${car.type}`.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase()));
+  const newToMarket = filtered.filter(car => car.tag !== 'Limited');
+  const hasSearchSelection = Boolean(searchTerm);
+  const moveCarousel = (railRef: typeof trendingRailRef, direction: -1 | 1) => {
+    const rail = railRef.current;
+    const card = rail?.querySelector<HTMLElement>('.auto-listing-card');
+    if (rail) rail.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? rail.clientWidth) + 26), behavior: 'smooth' });
+  };
 
   const [editorialPosts, setEditorialPosts] = useState<Post[]>([]);
   const [editorialLoading, setEditorialLoading] = useState(true);
 
   useEffect(() => {
+    setSearchTerm(new URLSearchParams(window.location.search).get('search') ?? '');
     const fetchPosts = async () => {
       try {
         const res = await fetch(`${API_BASE}/api/editorials`);
@@ -275,7 +250,7 @@ export default function AutomobilesPage() {
        
        
 {/* ══ HERO ══════════════════════════════════════════════ */}
-<section className="ilh-hero-section">
+<section className="ilh-hero-section automobiles-hero">
   <img 
     src="/images/automobiles.jpg" 
     alt="Luxury Automobiles India"
@@ -291,10 +266,10 @@ export default function AutomobilesPage() {
     </div>
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(10,10,10,0.85)', border: '1px solid rgba(201,168,76,0.3)', padding: '8px 16px', marginBottom: 20, width: 'fit-content' }}>
       <span style={{ color: '#C9A84C', fontSize: 16 }}>✦</span>
-      <span style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#282722', fontWeight: 700 }}>Bikes & Cars</span>
+      <span style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#fff', fontWeight: 700 }}>Bikes & Cars</span>
     </div>
-    <h1 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(32px,6vw,72px)', fontWeight: 700, color: '#282722', lineHeight: 1.1, marginBottom: 18, letterSpacing: '0.015em' }}>
-      Bikes <em style={{ color: '#DFC27A', fontStyle: 'italic' }}>&amp; Cars</em>
+    <h1 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(32px,6vw,72px)', fontWeight: 700, color: '#fff', lineHeight: 1.1, marginBottom: 18, letterSpacing: '0.015em' }}>
+      Bikes <em style={{ color: '#e6d7b8', fontStyle: 'italic' }}>&amp; Cars</em>
     </h1>
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
       <span style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C9A84C', fontWeight: 700 }}>Indian Luxury House</span>
@@ -303,9 +278,6 @@ export default function AutomobilesPage() {
         {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase()}
       </span> */}
     </div>
-    <nav aria-label="Bikes and cars sections" style={{ display:'flex', flexWrap:'wrap', gap:10, marginTop:24 }}>
-      {[['Featured','#featured'],['Trending','#trending'],['New to the Market','#new-to-market'],['Popular Searches','#popular-searches']].map(([label,href]) => <a key={label} href={href} style={{ padding:'10px 14px', border:'1px solid rgba(255,255,255,.48)', color:'#fff', textDecoration:'none', textTransform:'uppercase', fontSize:9, letterSpacing:'.13em', background:'rgba(15,15,15,.24)' }}>{label}</a>)}
-    </nav>
     {/* <p style={{ fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(40,39,34,0.4)', marginBottom: 0 }}>· Luxury Automobiles India</p> */}
   </div>
 </section>
@@ -400,54 +372,37 @@ export default function AutomobilesPage() {
 
 
         {/* ══ NEW LAUNCHES ══════════════════════════════════════ */}
-        <section id="featured" style={{ background: '#F7F4ED', padding: '88px 32px', borderBottom: '1px solid rgba(201,168,76,0.1)', scrollMarginTop: 90 }}>
-          <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 40 }}>
-              <div>
-                <p style={{ fontSize: 15, letterSpacing: '0.42em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 12 }}>Curated for ILH</p>
-                <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(26px,3.5vw,44px)', fontWeight: 300, color: '#282722', letterSpacing: '0.02em' }}>Featured</h2>
-                <div style={{ width: 56, height: 1, background: 'linear-gradient(90deg,#C9A84C,transparent)', marginTop: 18 }} />
-              </div>
-              <a href="#trending" className="ilh-view-all" style={{ color: '#C9A84C' }}>Explore the collection →</a>
+        <section className="home-featured automobile-featured" id="featured">
+          <div className="section-wrap">
+            <div className="section-heading automobile-section-heading"><div><p className="eyebrow">Curated for ILH</p><h2>Featured</h2></div><a className="text-link" href="#trending">Explore the collection <span>↗</span></a></div>
+            <div className="automobile-segment-filter" role="group" aria-label="Filter by vehicle type">
+              {segments.map((segment) => <button key={segment} type="button" className={activeSegment === segment ? 'is-active' : ''} onClick={() => setActiveSegment(segment)}>{segment}</button>)}
             </div>
-
-            <div style={{ display: 'flex', gap: 0, marginBottom: 36, borderBottom: '1px solid rgba(201,168,76,0.1)', width: 'fit-content' }}>
-              {segments.map(s => (
-                <button key={s} onClick={() => setActiveSegment(s)}
-                  style={{ fontSize: 15, letterSpacing: '0.2em', textTransform: 'uppercase', padding: '10px 24px', border: 'none', cursor: 'pointer', background: 'transparent', color: activeSegment === s ? '#DFC27A' : 'rgba(201,168,76,0.38)', borderBottom: activeSegment === s ? '2px solid #C9A84C' : '2px solid transparent', transition: 'all .2s', fontWeight: activeSegment === s ? 500 : 400 }}
-                  onMouseEnter={e => { if (activeSegment !== s) e.currentTarget.style.color = '#C9A84C'; }}
-                  onMouseLeave={e => { if (activeSegment !== s) e.currentTarget.style.color = 'rgba(201,168,76,0.38)'; }}
-                >{s}</button>
-              ))}
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16, marginBottom: 16 }} className="ilh-auto-launches">
-              {filtered.slice(0, 2).map(c => <LaunchCard key={c.slug} car={c} big anchorId={`launch-${c.slug}`} />)}
-            </div>
+            {filtered.length ? <div className="featured-grid">{filtered.slice(0, 4).map((car) => <LaunchCard key={car.slug} car={car} anchorId={`launch-${car.slug}`} />)}</div> : <p className="market-discovery-empty">No vehicles match “{searchTerm}”.</p>}
           </div>
         </section>
 
-        <section id="trending" style={{ background:'#fffefa', padding:'78px 32px', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
-          <div style={{ maxWidth:1280, margin:'0 auto' }}>
-            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>A closer look</p>
-            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,3.5vw,44px)', fontWeight:300, color:'#282722', margin:'0 0 32px' }}>Trending</h2>
-            {filtered.length > 2 ? <div style={{ display:'grid', gridTemplateColumns:'repeat(3,minmax(0,1fr))', gap:16 }} className="ilh-auto-launches">{filtered.slice(2).map(car => <LaunchCard key={car.slug} car={car} anchorId={`launch-${car.slug}`} />)}</div> : <p style={{ color:'#77736a', fontSize:13 }}>More selections are being curated for this collection.</p>}
+        <section className="home-trending automobile-trending" id="trending">
+          <div className="section-wrap">
+            <div className="section-heading trending-heading"><div><p className="eyebrow">A closer look</p><h2>Trending</h2></div><div className="trending-controls" aria-label="Trending controls"><button type="button" aria-label="Previous vehicles" onClick={() => moveCarousel(trendingRailRef, -1)}>←</button><button type="button" aria-label="Next vehicles" onClick={() => moveCarousel(trendingRailRef, 1)}>→</button></div></div>
+            {filtered.length ? <div className="trending-rail" ref={trendingRailRef} tabIndex={0} aria-label="Trending bikes and cars">{filtered.map((car) => <LaunchCard key={car.slug} car={car} carousel />)}</div> : <p className="market-discovery-empty">No vehicles match “{searchTerm}”.</p>}
+            <div className="trending-scroll-hint" aria-hidden="true"><span /> Scroll to explore</div>
           </div>
         </section>
 
-        <section id="new-to-market" style={{ background:'#F7F4ED', padding:'78px 32px', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
-          <div style={{ maxWidth:1280, margin:'0 auto' }}>
-            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>Recently introduced</p>
-            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,3.5vw,44px)', fontWeight:300, color:'#282722', margin:'0 0 32px' }}>New to the Market</h2>
-            {newToMarket.length ? <div style={{ display:'grid', gridTemplateColumns:'repeat(2,minmax(0,1fr))', gap:16 }} className="ilh-auto-launches">{newToMarket.map(car => <LaunchCard key={car.slug} car={car} />)}</div> : <p style={{ color:'#77736a', fontSize:13 }}>No new-to-market selections are listed for this view yet.</p>}
+        <section className="home-trending automobile-new-market" id="new-to-market">
+          <div className="section-wrap">
+            <div className="section-heading trending-heading"><div><p className="eyebrow">Recently introduced</p><h2>New to the Market</h2></div><div className="trending-controls" aria-label="New to the Market controls"><button type="button" aria-label="Previous new vehicles" onClick={() => moveCarousel(newRailRef, -1)}>←</button><button type="button" aria-label="Next new vehicles" onClick={() => moveCarousel(newRailRef, 1)}>→</button></div></div>
+            {newToMarket.length ? <div className="trending-rail" ref={newRailRef} tabIndex={0} aria-label="New bikes and cars">{newToMarket.map((car) => <LaunchCard key={car.slug} car={car} carousel />)}</div> : <p className="market-discovery-empty">No new-to-market selections are listed for this view yet.</p>}
+            {newToMarket.length > 0 && <div className="trending-scroll-hint" aria-hidden="true"><span /> Scroll to explore</div>}
           </div>
         </section>
 
-        <section id="popular-searches" style={{ background:'#fffefa', padding:'72px 32px', borderBottom:'1px solid rgba(54,49,39,.1)', scrollMarginTop:90 }}>
-          <div style={{ maxWidth:1280, margin:'0 auto' }}>
-            <p style={{ fontSize:11, letterSpacing:'.34em', textTransform:'uppercase', color:'#8a7041', marginBottom:10 }}>Explore by marque or model</p>
-            <h2 style={{ fontFamily:'Georgia,serif', fontSize:'clamp(28px,3.5vw,44px)', fontWeight:300, color:'#282722', margin:'0 0 26px' }}>Popular Searches</h2>
-            <div style={{ display:'flex', flexWrap:'wrap', gap:10 }}>{LAUNCHES.map(car => <a key={car.slug} href={`#launch-${car.slug}`} style={{ padding:'11px 16px', color:'#37342d', background:'#faf8f3', border:'1px solid rgba(54,49,39,.16)', textDecoration:'none', fontSize:11, letterSpacing:'.04em' }}>{car.brand} · {car.name}</a>)}</div>
+        <section className="real-estate-popular automobile-popular" id="popular-searches">
+          <div className="section-wrap">
+            <div className="section-heading"><div><p className="eyebrow">Explore by marque or model</p><h2>Popular Searches</h2></div></div>
+            {hasSearchSelection && <div className="market-search-selection"><span>{filtered.length ? `Showing results for ${searchTerm}` : `No vehicles match “${searchTerm}”`}</span><button type="button" onClick={() => setSearchTerm('')}>Clear search</button></div>}
+            <div className="real-estate-search-group"><h3>Popular Makes &amp; Models</h3><div className="market-popular-searches">{[...new Set([...CAR_POPULAR_MAKES, ...CAR_POPULAR_MODELS])].map((term) => <button key={term} type="button" className={searchTerm === term ? 'is-selected' : ''} onClick={() => { setSearchTerm(term); setActiveSegment('All'); document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' }); }}>{term}</button>)}</div></div>
           </div>
         </section>
 
@@ -469,7 +424,7 @@ export default function AutomobilesPage() {
         </section> */}
 
         {/* ══ EDITORIAL STORIES (API DATA) ════════════════════ */}
-        <section id="editorial" style={{ background: '#FAFAF8', padding: '88px 32px', borderTop: '1px solid rgba(201,168,76,0.08)' }}>
+        <section id="editorial" className="automobile-editorial-section" style={{ background: '#FAFAF8', padding: '88px 32px', borderTop: '1px solid rgba(201,168,76,0.08)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 48 }}>
               <div>

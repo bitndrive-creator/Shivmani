@@ -83,11 +83,11 @@ const featuredListings = [
 ];
 
 const heroSlides = [
-  { image: '/images/twilight-ultra-luxury-modern-mansion.png', alt: 'A modern luxury mansion illuminated at twilight', caption: 'Architecture · Private residences' },
-  { image: '/images/hero-cars.jpg', alt: 'A grand touring car in a garden setting', caption: 'Automobiles · Design in motion' },
-  { image: '/images/hero-private-pool-retreat.jpg', alt: 'A private pool overlooking the ocean at dusk', caption: 'Hospitality · A sense of place' },
-  { image: '/images/hero-watches.jpg', alt: 'A fine mechanical watch in warm evening light', caption: 'Watches · Objects of precision' },
-  { image: '/images/spa-ananda.jpg', alt: 'A quiet moment in a forest retreat', caption: 'Wellbeing · The art of restoration' },
+  { image: '/images/twilight-ultra-luxury-modern-mansion.png', alt: 'A modern luxury mansion illuminated at twilight', caption: 'Architecture · Private residences', href: '/real-estate' },
+  { image: '/images/hero-cars.jpg', alt: 'A grand touring car in a garden setting', caption: 'Automobiles · Design in motion', href: '/automobiles' },
+  { image: '/images/hero-private-pool-retreat.jpg', alt: 'A private pool overlooking the ocean at dusk', caption: 'Hospitality · A sense of place', href: '/hospitality' },
+  { image: '/images/hero-watches.jpg', alt: 'A fine mechanical watch in warm evening light', caption: 'Watches · Objects of precision', href: '/jewellery-watches' },
+  { image: '/images/spa-ananda.jpg', alt: 'A quiet moment in a forest retreat', caption: 'Wellbeing · The art of restoration', href: '/hospitality' },
 ];
 
 const categoryImages: Record<string, string> = {
@@ -214,7 +214,7 @@ export default function HomePage() {
       {outgoingHero !== null && <Image key={`masthead-outgoing-${outgoingHero}`} className="masthead-slide masthead-slide-outgoing" src={heroSlides[outgoingHero].image} alt="" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 48%' }} />}
       <Image key={`masthead-active-${activeHero}`} className={`masthead-slide masthead-slide-active${activeHero > 0 ? ' masthead-slide-enter' : ''}`} src={heroSlides[activeHero].image} alt={heroSlides[activeHero].alt} fill preload={activeHero === 0} sizes="100vw" style={{ objectFit: 'cover', objectPosition: activeHero === 0 ? 'center 48%' : 'center 50%' }} />
       <div className="masthead-wash" />
-      <div className="masthead-content"><p className="eyebrow">Indian Luxury House</p><h1>The Pinnacle of<br /><em>Global Luxury</em></h1><p className="masthead-tagline">“Gateway to the world&apos;s finest assets.”</p><Link className="button button-light" href="/category">Explore the collection <span>↗</span></Link></div>
+      <div className="masthead-content"><p className="eyebrow">Indian Luxury House</p><h1>The Pinnacle of<br /><em>Global Luxury</em></h1><p className="masthead-tagline">“Gateway to the world&apos;s finest assets.”</p><Link className="button button-light" href={heroSlides[activeHero].href} aria-label={`Explore ${heroSlides[activeHero].caption.split(' · ')[0]} collection`}>Explore the collection <span>↗</span></Link></div>
       <div className="masthead-caption">{heroSlides[activeHero].caption}</div>
       <div className="masthead-pagination" aria-label="Homepage image slides">{heroSlides.map((slide, index) => <button key={slide.image} type="button" className={index === activeHero ? 'is-active' : ''} onClick={() => transitionHero(index)} aria-label={`Show ${slide.caption}`} aria-pressed={index === activeHero} />)}</div>
     </section>

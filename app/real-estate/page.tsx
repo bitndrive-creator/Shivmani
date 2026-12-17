@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
-import { PROPERTIES, formatIndianNumber, type LuxuryProperty } from '@/lib/properties';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { REAL_ESTATE_TOP_COUNTRIES } from '../../data/marketplace-navigation';
+import { PROPERTIES, formatIndianNumber, formatPropertyPrice, type LuxuryProperty } from '@/lib/properties';
 import { TRENDING_DEMO_LISTINGS } from '@/data/trending-demo-listings';
-import PropertyCard from './_components/PropertyCard';
 
 type MarketplaceProperty = LuxuryProperty & { isDemo?: boolean };
 
@@ -29,76 +29,149 @@ const demoProperties: MarketplaceProperty[] = TRENDING_DEMO_LISTINGS.map((listin
 }));
 const marketplaceProperties: MarketplaceProperty[] = [...PROPERTIES, ...demoProperties];
 
-const initialFilters = {
-  location: '', country: '', minPrice: '', maxPrice: '', type: '', bedrooms: '',
-  minArea: '', maxArea: '', sort: 'curated',
-};
+function PropertySpecs({ property }: { property: MarketplaceProperty }) {
+  const specs = [
+    property.bedrooms === null ? null : `${property.bedrooms} BHK`,
+    property.bathrooms === null ? null : `${property.bathrooms} bathrooms`,
+    property.areaSqFt === null ? null : `${formatIndianNumber(property.areaSqFt)} sq. ft.`,
+  ].filter(Boolean);
+  return specs.length ? <p className="property-card-specs">{specs.join(' · ')}</p> : null;
+}
+
+function FeaturedPropertyCard({ property }: { property: MarketplaceProperty }) {
+  return <Link className="featured-card real-estate-featured-card" href={`/real-estate/${property.slug}`}>
+    <div className="featured-image">
+      {property.image ? <Image src={property.image} alt={`${property.name} property`} fill sizes="(max-width: 700px) 88vw, (max-width: 1000px) 45vw, 25vw" style={{ objectFit:'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="listing-image-fallback" aria-hidden="true">Property image unavailable</span>}
+    </div>
+    <div className="featured-copy">
+      <p className="featured-price">{formatPropertyPrice(property.priceCrore)}</p>
+      <h3>{property.name}</h3>
+      <p className="featured-location">{property.location}</p>
+      <PropertySpecs property={property} />
+      <span className="featured-view">View details <span aria-hidden="true">↗</span></span>
+    </div>
+  </Link>;
+}
+
+function CarouselPropertyCard({ property }: { property: MarketplaceProperty }) {
+  const [saved, setSaved] = useState(false);
+
+  return <article className="trending-listing-card">
+    <div className="trending-listing-image">
+      <span className="listing-image-fallback" aria-hidden="true">Property image unavailable</span>
+      {property.image && <Image src={property.image} alt={`${property.name} property`} fill unoptimized sizes="(min-width: 1500px) 18vw, (min-width: 1000px) 19vw, (min-width: 700px) 42vw, 86vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />}
+      <span className="trending-category-tag">{property.type}</span>
+      {property.isDemo && TRENDING_DEMO_LISTINGS.find((listing) => listing.id === property.slug)?.badge && <span className="trending-listing-badge">{TRENDING_DEMO_LISTINGS.find((listing) => listing.id === property.slug)?.badge}</span>}
+      <button className={`trending-favourite${saved ? ' is-saved' : ''}`} type="button" aria-label={saved ? `Remove ${property.name} from saved listings` : `Save ${property.name}`} aria-pressed={saved} onClick={() => setSaved((value) => !value)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z" /></svg>
+      </button>
+    </div>
+    <div className="trending-listing-copy">
+      <strong className="trending-demo-price">{formatPropertyPrice(property.priceCrore)}</strong>
+      <h3>{property.name}</h3>
+      <p className="trending-listing-location">{property.location}</p>
+      <PropertySpecs property={property} />
+      <Link className="trending-details-link" href={property.isDemo ? '/real-estate#trending' : `/real-estate/${property.slug}`}>View property <span>↗</span></Link>
+    </div>
+  </article>;
+}
+
+function PropertyCarousel({ title, properties, railRef, onMove, id }: { title: string; properties: MarketplaceProperty[]; railRef: RefObject<HTMLDivElement | null>; onMove: (direction: -1 | 1) => void; id: string }) {
+  return <section className={`home-trending real-estate-carousel real-estate-carousel-${id}`} id={id}>
+    <div className="section-wrap">
+      <div className="section-heading trending-heading"><div><h2>{title}</h2></div><div className="trending-controls" aria-label={`${title} controls`}><button type="button" onClick={() => onMove(-1)} aria-label={`Previous ${title.toLowerCase()}`}>←</button><button type="button" onClick={() => onMove(1)} aria-label={`Next ${title.toLowerCase()}`}>→</button></div></div>
+      {properties.length ? <div className="trending-rail" ref={railRef} tabIndex={0} aria-label={`${title} luxury properties`}>{properties.map((property) => <CarouselPropertyCard property={property} key={property.slug} />)}</div> : <p className="market-discovery-empty">No properties are currently marked for this section.</p>}
+      <div className="trending-scroll-hint" aria-hidden="true"><span /> Scroll to explore</div>
+    </div>
+  </section>;
+}
 
 export default function RealEstatePage() {
-  const [filters, setFilters] = useState(initialFilters);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [country, setCountry] = useState('');
+  const trendingRailRef = useRef<HTMLDivElement>(null);
+  const newRailRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const country = new URLSearchParams(window.location.search).get('country');
-    if (country === 'India') setFilters((current) => ({ ...current, country }));
+    const params = new URLSearchParams(window.location.search);
+    const requestedCountry = params.get('country');
+    const requestedSearch = params.get('search');
+    if (requestedCountry && REAL_ESTATE_TOP_COUNTRIES.some((item) => item === requestedCountry)) {
+      // Apply a country selected from the global navigation menu.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCountry(requestedCountry);
+    }
+    if (requestedSearch) {
+      // Apply a category search selected from Popular Searches.
+      setSearchTerm(requestedSearch);
+    }
   }, []);
-  const types = useMemo(() => [...new Set(marketplaceProperties.map((property) => property.type))].sort(), []);
-  const bedroomCounts = useMemo(() => [...new Set(marketplaceProperties.flatMap((property) => property.bedrooms === null ? [] : [property.bedrooms]))].sort((a, b) => a - b), []);
 
-  const results = useMemo(() => {
-    const minPrice = filters.minPrice === '' ? null : Number(filters.minPrice);
-    const maxPrice = filters.maxPrice === '' ? null : Number(filters.maxPrice);
-    const minArea = filters.minArea === '' ? null : Number(filters.minArea);
-    const maxArea = filters.maxArea === '' ? null : Number(filters.maxArea);
-    const search = filters.location.trim().toLocaleLowerCase();
-
-    const matching = marketplaceProperties.filter((property) => {
-      const matchesLocation = !search || `${property.location} ${property.name}`.toLocaleLowerCase().includes(search);
-      const matchesCountry = !filters.country || filters.country === 'India';
-      const matchesType = !filters.type || property.type === filters.type;
-      const matchesBedrooms = !filters.bedrooms || property.bedrooms === Number(filters.bedrooms);
-      const matchesPrice = (minPrice === null || (property.priceCrore !== null && property.priceCrore >= minPrice))
-        && (maxPrice === null || (property.priceCrore !== null && property.priceCrore <= maxPrice));
-      const matchesArea = (minArea === null || (property.areaSqFt !== null && property.areaSqFt >= minArea))
-        && (maxArea === null || (property.areaSqFt !== null && property.areaSqFt <= maxArea));
-      return matchesCountry && matchesLocation && matchesType && matchesBedrooms && matchesPrice && matchesArea;
-    });
-
-    if (filters.sort === 'price-low') matching.sort((a, b) => (a.priceCrore ?? Infinity) - (b.priceCrore ?? Infinity));
-    if (filters.sort === 'price-high') matching.sort((a, b) => (b.priceCrore ?? -Infinity) - (a.priceCrore ?? -Infinity));
-    return matching;
-  }, [filters]);
-
-  const updateFilter = (field: keyof typeof initialFilters, value: string) => setFilters((current) => ({ ...current, [field]: value }));
+  const matchingProperties = marketplaceProperties.filter((property) => {
+    const matchesCountry = !country || country === 'India';
+    const matchesSearch = !searchTerm || `${property.name} ${property.type} ${property.location}`.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase());
+    return matchesCountry && matchesSearch;
+  });
+  const featuredProperties = matchingProperties.filter((property) => !property.isDemo && !/new/i.test(`${property.tag ?? ''} ${property.status ?? ''}`));
+  const trendingProperties = matchingProperties.filter((property) => property.isDemo);
+  // Keep the recently launched record first, then fill the rail with the other
+  // existing property records so the section has a useful set of real cards.
+  const newToMarketProperties = matchingProperties
+    .filter((property) => !property.isDemo)
+    .sort((a, b) => Number(/new/i.test(`${b.tag ?? ''} ${b.status ?? ''}`)) - Number(/new/i.test(`${a.tag ?? ''} ${a.status ?? ''}`)));
+  const popularLocations = [...new Set(marketplaceProperties.map((property) => property.location.split(',').slice(-2).join(',').trim()))];
+  const propertyTypes = [...new Set(marketplaceProperties.map((property) => property.type))];
+  const hasSelection = Boolean(searchTerm || country);
+  const selectionEmpty = !matchingProperties.length;
+  const moveCarousel = (id: string, direction: -1 | 1) => {
+    const rail = (id === 'new-to-market' ? newRailRef : trendingRailRef).current;
+    if (!rail) return;
+    const card = rail.querySelector<HTMLElement>('.trending-listing-card');
+    rail.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? rail.clientWidth) + 26), behavior: 'smooth' });
+  };
+  const applyPopularSearch = (value: string) => {
+    setSearchTerm(value);
+    setCountry('');
+    document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  const applyCountry = (value: string) => {
+    setCountry(value);
+    setSearchTerm('');
+    document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return <main className="property-page marketplace-page">
     <section className="property-hero market-hero">
-      <Image src="/images/real-estate.jpg" alt="Luxury home exterior" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 48%' }} />
+      <Image src="/images/real-estate-hero-twilight-villa.png" alt="Modern luxury mansion at dusk" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 48%' }} />
       <div className="property-hero-shade" />
-      <div className="property-hero-copy"><p className="eyebrow">Indian Luxury House · Property</p><h1>Exceptional<br /><em>addresses.</em></h1><p>A curated collection of remarkable homes and residences across India.</p><a className="button button-light" href="#properties">Explore properties <span>↓</span></a></div>
-      <div className="property-hero-caption">Category image · property imagery may vary by listing</div>
-    </section>
-
-    <section className="market-countries" id="top-countries" aria-label="Browse real estate by country"><div className="section-wrap market-countries-inner"><div><p className="eyebrow">Explore by destination</p><h2>Top countries</h2></div><label className="market-country-select"><span className="sr-only">Choose a country</span><select value={filters.country} onChange={(event) => updateFilter('country', event.target.value)} aria-label="Top countries"><option value="">All destinations</option><option value="India">India · Available properties</option><option value="United Arab Emirates" disabled>United Arab Emirates · Coming soon</option><option value="United Kingdom" disabled>United Kingdom · Coming soon</option><option value="France" disabled>France · Coming soon</option><option value="Italy" disabled>Italy · Coming soon</option><option value="United States" disabled>United States · Coming soon</option></select><span aria-hidden="true">⌄</span></label></div></section>
-
-    <section className="market-intro section-wrap" id="properties"><div><p className="eyebrow">The property marketplace</p><h2>Find your next address.</h2></div><p>Browse the available collection and refine it using the listing details currently on file. Ask us for further information about any residence.</p></section>
-
-    <section className="market-browse section-wrap" aria-label="Property search results">
-      <div className="market-filters">
-        <label className="market-filter market-search"><span>City or location</span><input value={filters.location} onChange={(event) => updateFilter('location', event.target.value)} placeholder="Search Mumbai, Alibaug…" aria-label="Search by city or location" /></label>
-        <label className="market-filter"><span>Property type</span><select value={filters.type} onChange={(event) => updateFilter('type', event.target.value)}><option value="">All types</option>{types.map((type) => <option key={type} value={type}>{type}</option>)}</select></label>
-        <label className="market-filter"><span>Bedrooms</span><select value={filters.bedrooms} onChange={(event) => updateFilter('bedrooms', event.target.value)}><option value="">Any count</option>{bedroomCounts.map((count) => <option key={count} value={count}>{count} BHK</option>)}</select></label>
-        <label className="market-filter"><span>Bathrooms</span><select value="" disabled aria-label="Bathroom count filter unavailable"><option value="">No data supplied</option></select></label>
-        <fieldset className="market-range"><legend>Price range · ₹ crore</legend><label><span className="sr-only">Minimum price in crore</span><input type="number" min="0" inputMode="decimal" placeholder="Min" value={filters.minPrice} onChange={(event) => updateFilter('minPrice', event.target.value)} /></label><span aria-hidden="true">—</span><label><span className="sr-only">Maximum price in crore</span><input type="number" min="0" inputMode="decimal" placeholder="Max" value={filters.maxPrice} onChange={(event) => updateFilter('maxPrice', event.target.value)} /></label></fieldset>
-        <fieldset className="market-range"><legend>Area · sq. ft.</legend><label><span className="sr-only">Minimum area in square feet</span><input type="number" min="0" inputMode="numeric" placeholder="Min" value={filters.minArea} onChange={(event) => updateFilter('minArea', event.target.value)} /></label><span aria-hidden="true">—</span><label><span className="sr-only">Maximum area in square feet</span><input type="number" min="0" inputMode="numeric" placeholder="Max" value={filters.maxArea} onChange={(event) => updateFilter('maxArea', event.target.value)} /></label></fieldset>
-        <label className="market-filter"><span>Sort by</span><select value={filters.sort} onChange={(event) => updateFilter('sort', event.target.value)}><option value="curated">Curated selection</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="latest" disabled>Latest · listing dates unavailable</option></select></label>
-        <button className="market-clear" type="button" onClick={() => setFilters(initialFilters)}>Clear all filters</button>
+      <div className="property-hero-copy">
+        <p className="eyebrow">Indian Luxury House · Property</p>
+        <h1>Exceptional<br /><em>addresses.</em></h1>
+        <p>A curated collection of remarkable homes and residences across India.</p>
+        <a className="button button-light" href="#featured">Explore properties <span>↓</span></a>
       </div>
-      <p className="market-filter-note">Bathroom counts and listing dates aren&apos;t included in the supplied property records, so those filters aren&apos;t available yet.</p>
-
-      <div className="market-results-line"><p><strong>{formatIndianNumber(results.length)}</strong> {results.length === 1 ? 'property' : 'properties'}</p><span>Showing supplied listing information</span></div>
-      {results.length ? <div className="market-grid">{results.map((property) => <PropertyCard key={property.slug} property={property} detailHref={property.isDemo ? '/real-estate#properties' : undefined} enquireHref={property.isDemo ? '/partner-with-us?category=real-estate' : undefined} />)}</div> : <div className="empty-results"><p className="eyebrow">No matching properties</p><h3>Adjust your filters to continue.</h3><p>Clear all filters to return to the complete collection.</p><button className="market-view-button" type="button" onClick={() => setFilters(initialFilters)}>Clear all filters</button></div>}
-      <p className="market-data-note"><span className="data-mark">◇</span> Prices, area, bedroom counts and project statuses are shown as provided. Project-specific photography, descriptions, bathroom counts, amenities and listing dates are missing for some or all properties. Details and current availability should be confirmed before proceeding.</p>
+      <div className="property-hero-caption">Private residences · Indian Luxury House</div>
     </section>
 
-    <section className="property-contact"><p className="eyebrow">A more personal search</p><h2>Looking for something<br /><em>in particular?</em></h2><p>Share what you&apos;re looking for and our team can help you explore the right connections.</p><Link className="button button-dark" href="/partner-with-us?category=real-estate">Speak with our team <span>↗</span></Link></section>
+    <section className="home-featured real-estate-featured" id="featured">
+      <div className="section-wrap">
+        <div className="section-heading"><div><p className="eyebrow">A considered selection</p><h2>Featured</h2></div></div>
+        {featuredProperties.length ? <div className="featured-grid">{featuredProperties.map((property) => <FeaturedPropertyCard key={property.slug} property={property} />)}</div> : <p className="market-discovery-empty">No matching residences are currently shown.</p>}
+      </div>
+    </section>
+
+    <PropertyCarousel title="Trending" id="trending" properties={trendingProperties} railRef={trendingRailRef} onMove={(direction) => moveCarousel('trending', direction)} />
+
+    <PropertyCarousel title="New to the Market" id="new-to-market" properties={newToMarketProperties} railRef={newRailRef} onMove={(direction) => moveCarousel('new-to-market', direction)} />
+
+    <section className="real-estate-popular" id="popular-searches">
+      <div className="section-wrap">
+        <div className="section-heading"><div><p className="eyebrow">Explore by destination or residence</p><h2>Popular Searches</h2></div></div>
+        {hasSelection && <div className="market-search-selection"><span>{selectionEmpty ? (country && country !== 'India' ? `No listings currently shown in ${country}` : `No listings match “${searchTerm}”`) : `Showing results for ${country || searchTerm}`}</span><button type="button" onClick={() => { setCountry(''); setSearchTerm(''); }}>Clear search</button></div>}
+        <div className="real-estate-search-group" id="top-countries"><h3>Top Countries</h3><div className="market-popular-searches">{REAL_ESTATE_TOP_COUNTRIES.map((item) => <button key={`country-${item}`} className={country === item ? 'is-selected' : ''} type="button" onClick={() => applyCountry(item)}>{item}</button>)}</div></div>
+        <div className="real-estate-search-group"><h3>Popular Locations</h3><div className="market-popular-searches">{popularLocations.map((item) => <button key={`location-${item}`} type="button" onClick={() => applyPopularSearch(item)}>{item}</button>)}</div></div>
+        <div className="real-estate-search-group"><h3>Property Types</h3><div className="market-popular-searches">{propertyTypes.map((item) => <button key={`type-${item}`} type="button" onClick={() => applyPopularSearch(item)}>{item}</button>)}</div></div>
+      </div>
+    </section>
   </main>;
 }
