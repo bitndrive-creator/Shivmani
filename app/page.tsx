@@ -113,12 +113,16 @@ function StoryCard({ story, featured = false }: { story: Story; featured?: boole
 
 function TrendingListingCard({ listing }: { listing: TrendingDemoListing }) {
   const [saved, setSaved] = useState(false);
+  const images = [
+    { src: listing.image, alt: listing.imageAlt },
+    ...(listing.rotationImages ?? []),
+  ];
   const price = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(listing.priceINR);
 
   return <article className="trending-listing-card">
     <div className="trending-listing-image">
       <span className="listing-image-fallback" aria-hidden="true">Property image unavailable</span>
-      <Image src={listing.image} alt={listing.imageAlt} fill unoptimized sizes="(min-width: 1500px) 18vw, (min-width: 1000px) 19vw, (min-width: 700px) 42vw, 86vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
+      {images.map((image, index) => <Image key={image.src} className="trending-image-slide" src={image.src} alt={index === 0 ? image.alt : ''} aria-hidden={index !== 0} fill unoptimized={image.src.startsWith('http')} sizes="(min-width: 1500px) 18vw, (min-width: 1000px) 19vw, (min-width: 700px) 42vw, 86vw" style={{ objectFit: 'cover', animationDelay: `${-(images.length - index) * 5.6}s`, animationDuration: `${images.length * 5.6}s` }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />)}
       <span className="trending-category-tag">{listing.propertyType}</span>
       {listing.badge && <span className="trending-listing-badge">{listing.badge}</span>}
       <button className={`trending-favourite${saved ? ' is-saved' : ''}`} type="button" aria-label={saved ? `Remove ${listing.title} from saved listings` : `Save ${listing.title}`} aria-pressed={saved} onClick={() => setSaved((value) => !value)}>

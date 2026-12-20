@@ -66,8 +66,10 @@ a { color: inherit; }
 .nav-real-estate-menu .brand-mega-menu { grid-template-columns: 1fr; width: min(420px,88vw); }
 .brand-mega-menu { position: absolute; top: calc(100% - 1px); left: 0; z-index: 120; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: min(900px,88vw); max-height: min(74vh,680px); overflow-y: auto; overscroll-behavior: contain; padding: 24px 28px 26px; color: #282722; background: #fffefa; border: 1px solid rgba(54,49,39,.12); box-shadow: 0 18px 34px rgba(20,18,15,.17); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
 .nav-brand-menu:nth-of-type(2) .brand-mega-menu { width: min(920px,88vw); }
-.brand-mega-menu.jewellery-mega-menu { left: auto; right: 0; width: min(1120px,90vw); grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
+.brand-mega-menu.jewellery-mega-menu { position: fixed; top: 82px; left: auto; right: clamp(16px,4vw,56px); width: min(1120px,90vw); grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; transform: translateY(8px); }
+.nav-brand-menu:hover .brand-mega-menu.jewellery-mega-menu, .nav-brand-menu:focus-within .brand-mega-menu.jewellery-mega-menu { transform: translateY(0); }
 .nav-brand-menu:nth-of-type(3) .brand-mega-menu { left: auto; right: 0; }
+.nav-brand-menu:nth-of-type(3) .brand-mega-menu.jewellery-mega-menu { left: auto; right: clamp(16px,4vw,56px); }
 .nav-brand-menu:hover .brand-mega-menu, .nav-brand-menu:focus-within .brand-mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
 .brand-menu-group h3 { margin: 0 0 16px; color: #77736a; font-size: 12px; font-weight: 500; }
 .brand-menu-group > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; }
@@ -221,6 +223,9 @@ a { color: inherit; }
 .trending-listing-card:hover { transform: translateY(-3px); }
 .trending-listing-image { position: relative; display: block; aspect-ratio: .88; overflow: hidden; background: #e8e4dc; }
 .trending-listing-image img { transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+.trending-listing-image img.trending-image-slide { z-index:0; opacity:0; transform:scale(1.035); animation-name:trending-card-crossfade; animation-timing-function:linear; animation-iteration-count:infinite; }
+@keyframes trending-card-crossfade { 0%,26%,100% { opacity:1; transform:scale(1.035); } 33.333%,93% { opacity:0; transform:scale(1); } }
+@media (prefers-reduced-motion: reduce) { .trending-listing-image img.trending-image-slide { animation:none!important; opacity:0; } .trending-listing-image img.trending-image-slide:first-of-type { opacity:1; } }
 .trending-listing-card:hover .trending-listing-image img { transform: scale(1.045); }
 .listing-image-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: #6d6659; font: 20px var(--font-cormorant), Georgia, serif; }
 .trending-category-tag { position: absolute; z-index: 1; left: 13px; top: 13px; padding: 8px 10px; background: rgba(255,254,250,.95); color: #645842; text-transform: uppercase; font-size: 8px; letter-spacing: .13em; }
@@ -682,7 +687,7 @@ main:not(.home-page):not(.property-page):not(.house-category-page):not(.auth-pag
   .site-header-inner { height: 72px; padding: 0 25px; }
   .desktop-nav { gap: 30px; }
   .brand-mega-menu { max-width:88vw; }
-  .brand-mega-menu.jewellery-mega-menu { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .brand-mega-menu.jewellery-mega-menu { top:72px; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .desktop-nav > a, .nav-categories > button { font-size: 11px; letter-spacing: .1em; white-space: nowrap; }
   .header-contact { font-size: 8px; padding: 10px; }
   .property-toolbar { grid-template-columns: repeat(3, 1fr); }
