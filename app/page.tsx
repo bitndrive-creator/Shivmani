@@ -2,14 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { TRENDING_DEMO_LISTINGS, type TrendingDemoListing } from '@/data/trending-demo-listings';
-
-type Story = {
-  _id: string; title: string; slug: string; coverImage?: string; category: string;
-  excerpt: string; author: string; readTime: number; isPublished: boolean;
-  createdAt: string; homepage?: { heroPriority?: number; featuredRank?: number };
-};
+import { FEATURED_LISTINGS } from '@/data/featured-listings';
+import { NEW_TO_MARKET_JEWELLERY, TRENDING_JEWELLERY, type JewellerySelection } from '@/data/jewellery-catalog';
 
 const categories = [
   { name: 'Real Estate', href: '/real-estate', image: '/images/real-estate-residence-01.png', note: 'Exceptional addresses' },
@@ -75,11 +71,10 @@ const privateAllocations = [
   { title: 'Vintage Collections', image: '/images/pvt-vintag.jpeg', href: '/coming-soon/collectibles' },
 ];
 
-const featuredListings = [
-  { title: 'The Arabian Horizon Estate', price: '₹45,00,00,000', location: 'Alibaug, Maharashtra', image: '/images/featured-arabian-horizon-estate.jpg', href: '/real-estate' },
-  { title: 'Rolls-Royce Spectre Two-Tone', price: '₹7,50,00,000', location: 'Mayfair, London · Available for India Import', image: '/images/featured-rolls-royce-spectre.jpg', href: '/automobiles' },
-  { title: 'The Awadh Imperial Polki & Emerald Suite', price: '₹4,85,00,000', location: 'Lucknow & Jaipur, India · Private Viewing in Mumbai / Dubai', image: '/images/featured-awadh-polki-emerald.jpg', href: '/jewellery-watches' },
-  { title: '2024 Bombardier Global 7500', price: '₹5,45,00,00,000', location: 'Al Maktoum International (DWC), Dubai · Ready for Mumbai (BOM) / London (FAB) Positioning', image: '/images/featured-bombardier-global-7500.jpg', href: '/coming-soon/jets-yachts' },
+const JOURNAL_JEWELLERY_SELECTIONS: JewellerySelection[] = [
+  NEW_TO_MARKET_JEWELLERY[0],
+  TRENDING_JEWELLERY.find((item) => item.slug === 'trending-rolex-cosmograph-daytona-116595rbow-everose-rainbow')!,
+  NEW_TO_MARKET_JEWELLERY.find((item) => item.slug === 'new-market-bvlgari-serpenti-misteriosi-emerald-diamond-cuff')!,
 ];
 
 const heroSlides = [
@@ -90,24 +85,10 @@ const heroSlides = [
   { image: '/images/spa-ananda.jpg', alt: 'A quiet moment in a forest retreat', caption: 'Wellbeing · The art of restoration', href: '/hospitality' },
 ];
 
-const categoryImages: Record<string, string> = {
-  'Real Estate': '/images/real-estate-residence-01.png', Automobiles: '/images/automobiles.jpg',
-  'Jewellery & Watches': '/images/Jewellery.png', Weddings: '/images/hero-weddings.jpg',
-  Hospitality: '/images/Hospitality.jpg', Beauty: '/images/beauty-elton.jpg',
-};
-
-function storyImage(story: Story) {
-  if (!story.coverImage) return categoryImages[story.category] ?? '/images/hero-home.jpg';
-  if (/^https?:\/\//i.test(story.coverImage)) return story.coverImage;
-  if (story.coverImage.startsWith('/uploads/')) return `https://api.indianluxuryhouse.com${story.coverImage}`;
-  return `https://api.indianluxuryhouse.com/uploads/${story.coverImage}`;
-}
-
-function StoryCard({ story, featured = false }: { story: Story; featured?: boolean }) {
-  const href = `/${story.category.toLowerCase().replace(/\s*&\s*/g, '-').replace(/\s+/g, '-')}/${story.slug}`;
-  return <Link className={`story-card${featured ? ' story-card-featured' : ''}`} href={href}>
-    <div className="story-image"><Image src={storyImage(story)} alt={story.title} fill sizes={featured ? '(max-width: 760px) 100vw, 58vw' : '(max-width: 760px) 100vw, 30vw'} unoptimized style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /><span>{story.category}</span></div>
-    <div className="story-copy"><p className="eyebrow">The Journal · {story.readTime} min read</p><h3>{story.title}</h3><p className="story-excerpt">{story.excerpt}</p><div className="story-byline">By {story.author}<span>{new Date(story.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</span></div></div>
+function JournalSelectionCard({ item, featured = false }: { item: JewellerySelection; featured?: boolean }) {
+  return <Link className={`story-card${featured ? ' story-card-featured' : ''}`} href={`/jewellery-watches/selection/${item.slug}`}>
+    <div className="story-image"><Image src={item.image} alt={item.title} fill sizes={featured ? '(max-width: 760px) 100vw, 58vw' : '(max-width: 760px) 100vw, 30vw'} style={{ objectFit: 'cover' }} /><span>{item.category}</span></div>
+    <div className="story-copy"><p className="eyebrow">New to the Market</p><h3>{item.title}</h3><p className="story-excerpt">{item.specs}</p><div className="story-byline"><span>{item.price ?? 'Private enquiry'}</span><span>View details ↗</span></div></div>
   </Link>;
 }
 
@@ -131,10 +112,10 @@ function TrendingListingCard({ listing }: { listing: TrendingDemoListing }) {
     </div>
     <div className="trending-listing-copy">
       <strong className="trending-demo-price">{price}</strong>
-      <h3>{listing.title}</h3>
+      <h3><Link href={`/real-estate/trending/${listing.id}`}>{listing.title}</Link></h3>
       <p className="trending-listing-location">{listing.location}</p>
       <p className="trending-listing-specs">{listing.bedrooms} bedrooms <span>·</span> {listing.bathrooms} bathrooms <span>·</span> {new Intl.NumberFormat('en-IN').format(listing.areaSqFt)} sq. ft.</p>
-      <Link className="trending-details-link" href="/real-estate">Explore properties <span>↗</span></Link>
+      <Link className="trending-details-link" href={`/real-estate/trending/${listing.id}`}>View property <span>↗</span></Link>
     </div>
   </article>;
 }
@@ -178,8 +159,6 @@ function PrivateAllocationsSection() {
 }
 
 export default function HomePage() {
-  const [stories, setStories] = useState<Story[]>([]);
-  const [loading, setLoading] = useState(true);
   const [activeHero, setActiveHero] = useState(0);
   const [outgoingHero, setOutgoingHero] = useState<number | null>(null);
   const activeHeroRef = useRef(0);
@@ -202,17 +181,6 @@ export default function HomePage() {
     };
   }, [transitionHero]);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch('https://api.indianluxuryhouse.com/api/editorials')
-      .then((response) => { if (!response.ok) throw new Error('Editorials unavailable'); return response.json() as Promise<Story[]>; })
-      .then((data) => { if (!cancelled) setStories(data.filter((story) => story.isPublished)); })
-      .catch((error) => console.error('Editorial fetch error:', error))
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
-  }, []);
-  const ordered = useMemo(() => [...stories].sort((a, b) => (a.homepage?.heroPriority ?? a.homepage?.featuredRank ?? 999) - (b.homepage?.heroPriority ?? b.homepage?.featuredRank ?? 999) || Date.parse(b.createdAt) - Date.parse(a.createdAt)), [stories]);
-
   return <main className="home-page">
     <section className="home-masthead">
       {outgoingHero !== null && <Image key={`masthead-outgoing-${outgoingHero}`} className="masthead-slide masthead-slide-outgoing" src={heroSlides[outgoingHero].image} alt="" fill sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 48%' }} />}
@@ -227,7 +195,7 @@ export default function HomePage() {
 
     <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Categories</h2></div><span className="section-index">01 — 20</span></div><div className="house-category-grid">{collectionCategories.map((category, index) => <Link href={category.href} className="house-category-card" aria-label={`Explore ${category.name}`} key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span></div></Link>)}</div></div></section>
 
-    <section className="home-featured"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">A considered selection</p><h2>Featured</h2></div></div><div className="featured-grid">{featuredListings.map((listing) => <Link className="featured-card" href={listing.href} key={listing.title}><div className="featured-image"><Image src={listing.image} alt={listing.title} fill sizes="(max-width: 700px) 88vw, (max-width: 1000px) 45vw, 25vw" style={{ objectFit: 'cover' }} /></div><div className="featured-copy"><p className="featured-price">{listing.price}</p><h3>{listing.title}</h3><p className="featured-location">{listing.location}</p><span className="featured-view">View details <span aria-hidden="true">↗</span></span></div></Link>)}</div></div></section>
+    <section className="home-featured"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">A considered selection</p><h2>Featured</h2></div></div><div className="featured-grid">{FEATURED_LISTINGS.map((listing) => <Link className="featured-card" href={`/featured/${listing.slug}`} key={listing.slug}><div className="featured-image"><Image src={listing.image} alt={listing.title} fill sizes="(max-width: 700px) 88vw, (max-width: 1000px) 45vw, 25vw" style={{ objectFit: 'cover' }} /></div><div className="featured-copy"><p className="featured-price">{listing.price}</p><h3>{listing.title}</h3><p className="featured-location">{listing.location}</p><span className="featured-view">View details <span aria-hidden="true">↗</span></span></div></Link>)}</div></div></section>
 
     <TrendingSection />
 
@@ -235,7 +203,7 @@ export default function HomePage() {
 
     <section className="home-experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div></div><div className="experience-grid">{experiences.map((experience) => <Link href={experience.href} className="experience-card" key={experience.title}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
 
-    <section className="home-journal"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Perspectives & discoveries</p><h2>From the journal</h2></div><Link href="/news" className="text-link">All stories <span>↗</span></Link></div>{loading ? <div className="story-loading">A fresh edit is being prepared…</div> : ordered.length ? <div className="story-grid">{ordered.slice(0, 3).map((story, index) => <StoryCard key={story._id} story={story} featured={index === 0} />)}</div> : <div className="story-loading">New stories are on their way. In the meantime, explore the worlds of the house.</div>}</div></section>
+    <section className="home-journal"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Perspectives & discoveries</p><h2>From the journal</h2></div><Link href="/jewellery-watches#new-to-market" className="text-link">Explore new arrivals <span>↗</span></Link></div><div className="story-grid">{JOURNAL_JEWELLERY_SELECTIONS.map((item, index) => <JournalSelectionCard key={item.slug} item={item} featured={index === 0} />)}</div></div></section>
 
     <section className="home-note"><p className="eyebrow">Indian Luxury House</p><h2>Rooted in India.<br /><em>Open to the world.</em></h2><Link className="text-link" href="/about">Our perspective <span>↗</span></Link></section>
   </main>;

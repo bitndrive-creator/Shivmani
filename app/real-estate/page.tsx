@@ -8,6 +8,56 @@ import { PROPERTIES, formatIndianNumber, formatPropertyPrice, type LuxuryPropert
 import { TRENDING_DEMO_LISTINGS } from '@/data/trending-demo-listings';
 
 type MarketplaceProperty = LuxuryProperty & { isDemo?: boolean };
+type EditorialPost = {
+  _id: string;
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  author: string;
+  createdAt: string;
+  readTime: number;
+  coverImage?: string;
+  isPublished: boolean;
+};
+
+const API_BASE = 'https://api.indianluxuryhouse.com';
+
+function editorialImage(coverImage?: string) {
+  if (!coverImage) return '/images/real-estate.jpg';
+  if (coverImage.startsWith('http')) return coverImage;
+  if (coverImage.startsWith('/')) return `${API_BASE}${coverImage}`;
+  return `${API_BASE}/uploads/${coverImage}`;
+}
+
+function RealEstateEditorialCard({ post, big = false }: { post: EditorialPost; big?: boolean }) {
+  const authorName = /manish\s+tharwani/i.test(post.author?.trim() ?? '') ? '' : post.author;
+  const date = new Date(post.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return <a href={`/news?category=real-estate`} style={{ display: 'block', height: '100%', textDecoration: 'none', background: '#FAFAF8', border: '1px solid rgba(0,0,0,0.06)' }}>
+    <div style={{ position: 'relative', paddingBottom: big ? '55%' : '62%', overflow: 'hidden', background: '#1A1A1A' }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={editorialImage(post.coverImage)} alt={post.title} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
+      {big && <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10,10,10,.65), transparent 55%)' }} />}
+      <span style={{ position: 'absolute', top: 14, left: 14, fontSize: 8, letterSpacing: '.22em', textTransform: 'uppercase', color: '#C9A84C', background: 'rgba(10,10,10,.85)', padding: '5px 10px' }}>{post.category}</span>
+    </div>
+    <div className="editorial-card-copy" style={{ padding: big ? '26px 28px 30px' : '18px 20px 22px' }}>
+      <div style={{ width: 20, height: 1, background: '#C9A84C', marginBottom: 14 }} />
+      <h3 style={{ fontFamily: 'Georgia,serif', fontWeight: 400, fontSize: big ? 22 : 17, lineHeight: 1.4, color: '#171714', margin: '0 0 10px' }}>{post.title}</h3>
+      <p style={{ fontSize: 16, color: '#6B6560', lineHeight: 1.75, margin: '0 0 16px', fontWeight: 300 }}>{post.excerpt}</p>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, borderTop: '1px solid rgba(201,168,76,.1)', paddingTop: 12 }}>
+        {authorName && <span style={{ fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase', color: '#25231e', fontWeight: 500 }}>{authorName}</span>}
+        <span style={{ marginLeft: 'auto', fontSize: 13, color: '#5a564e', whiteSpace: 'nowrap' }}>{date} · {post.readTime} min</span>
+      </div>
+    </div>
+  </a>;
+}
+
+function RealEstateEditorialSkeleton({ big = false }: { big?: boolean }) {
+  return <div style={{ height: '100%', background: '#FAFAF8', border: '1px solid rgba(0,0,0,.06)' }}>
+    <div style={{ paddingBottom: big ? '55%' : '62%', background: 'linear-gradient(90deg,#f0ebe0 25%,#e8e2d4 50%,#f0ebe0 75%)', backgroundSize: '200% 100%', animation: 'shimmer 1.5s infinite' }} />
+    <div style={{ padding: big ? '26px 28px' : '18px 20px' }}><div style={{ height: 1, width: 20, background: '#C9A84C', marginBottom: 14 }} /><div style={{ height: 16, background: '#e8e2d4', marginBottom: 8, width: '85%' }} /><div style={{ height: 16, background: '#e8e2d4', marginBottom: 16, width: '65%' }} /><div style={{ height: 12, background: '#ede8dd', width: '50%' }} /></div>
+  </div>;
+}
 
 // Use the same source records and exact image URLs as the homepage Trending rail.
 const demoProperties: MarketplaceProperty[] = TRENDING_DEMO_LISTINGS.map((listing) => ({
@@ -68,10 +118,10 @@ function CarouselPropertyCard({ property }: { property: MarketplaceProperty }) {
     </div>
     <div className="trending-listing-copy">
       <strong className="trending-demo-price">{formatPropertyPrice(property.priceCrore)}</strong>
-      <h3>{property.name}</h3>
+      <h3><Link href={property.isDemo ? `/real-estate/trending/${property.slug}` : `/real-estate/${property.slug}`}>{property.name}</Link></h3>
       <p className="trending-listing-location">{property.location}</p>
       <PropertySpecs property={property} />
-      <Link className="trending-details-link" href={property.isDemo ? '/real-estate#trending' : `/real-estate/${property.slug}`}>View property <span>↗</span></Link>
+      <Link className="trending-details-link" href={property.isDemo ? `/real-estate/trending/${property.slug}` : `/real-estate/${property.slug}`}>View property <span>↗</span></Link>
     </div>
   </article>;
 }
@@ -91,6 +141,8 @@ export default function RealEstatePage() {
   const [country, setCountry] = useState('');
   const trendingRailRef = useRef<HTMLDivElement>(null);
   const newRailRef = useRef<HTMLDivElement>(null);
+  const [editorialPosts, setEditorialPosts] = useState<EditorialPost[]>([]);
+  const [editorialLoading, setEditorialLoading] = useState(true);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -105,6 +157,19 @@ export default function RealEstatePage() {
       // Apply a category search selected from Popular Searches.
       setSearchTerm(requestedSearch);
     }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE}/api/editorials`)
+      .then((response) => response.ok ? response.json() as Promise<EditorialPost[]> : [])
+      .then((posts) => {
+        if (!active) return;
+        setEditorialPosts(posts.filter((post) => post.isPublished && /real estate|property/i.test(post.category)));
+      })
+      .catch((error: unknown) => console.error('Real estate editorial fetch error:', error))
+      .finally(() => { if (active) setEditorialLoading(false); });
+    return () => { active = false; };
   }, []);
 
   const matchingProperties = marketplaceProperties.filter((property) => {
@@ -171,6 +236,27 @@ export default function RealEstatePage() {
         <div className="real-estate-search-group" id="top-countries"><h3>Top Countries</h3><div className="market-popular-searches">{REAL_ESTATE_TOP_COUNTRIES.map((item) => <button key={`country-${item}`} className={country === item ? 'is-selected' : ''} type="button" onClick={() => applyCountry(item)}>{item}</button>)}</div></div>
         <div className="real-estate-search-group"><h3>Popular Locations</h3><div className="market-popular-searches">{popularLocations.map((item) => <button key={`location-${item}`} type="button" onClick={() => applyPopularSearch(item)}>{item}</button>)}</div></div>
         <div className="real-estate-search-group"><h3>Property Types</h3><div className="market-popular-searches">{propertyTypes.map((item) => <button key={`type-${item}`} type="button" onClick={() => applyPopularSearch(item)}>{item}</button>)}</div></div>
+      </div>
+    </section>
+
+    <section id="editorial" className="automobile-editorial-section" style={{ background: '#FAFAF8', padding: '88px 32px', borderTop: '1px solid rgba(201,168,76,0.08)' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 36 }}>
+          <div>
+            <p style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#8a7041', marginBottom: 10 }}>Property perspectives</p>
+            <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(28px,4vw,48px)', fontWeight: 400, color: '#171714', margin: 0 }}>Editorial Stories</h2>
+          </div>
+          <Link href="/news?category=real-estate" className="ilh-view-all">All Property Stories →</Link>
+        </div>
+        {editorialLoading && <div className="jwl-editorial" style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 20 }}><RealEstateEditorialSkeleton big /><div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}><RealEstateEditorialSkeleton /><RealEstateEditorialSkeleton /></div></div>}
+        {!editorialLoading && editorialPosts.length === 0 && <div style={{ textAlign: 'center', padding: '60px 0', color: '#3f3c36' }}><p style={{ fontFamily: 'Georgia,serif', fontSize: 20, marginBottom: 8, color: 'rgba(40,39,34,.4)' }}>No stories published yet.</p><p style={{ fontSize: 16 }}>Check back soon for Real Estate editorial content.</p></div>}
+        {!editorialLoading && editorialPosts.length > 0 && <>
+          <div className="jwl-editorial" style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 20, marginBottom: editorialPosts.length > 3 ? 20 : 0 }}>
+            <RealEstateEditorialCard post={editorialPosts[0]} big />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>{editorialPosts.slice(1, 3).map((post) => <RealEstateEditorialCard key={post._id} post={post} />)}{editorialPosts.length === 1 && <div style={{ flex: 1, minHeight: 200, display: 'grid', placeItems: 'center', background: 'rgba(201,168,76,.04)', border: '1px solid rgba(201,168,76,.1)' }}><span style={{ fontSize: 12, color: 'rgba(201,168,76,.5)', letterSpacing: '.06em', textTransform: 'uppercase' }}>More stories coming soon</span></div>}</div>
+          </div>
+          {editorialPosts.length > 3 && <div className="jwl-editorial-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20 }}>{editorialPosts.slice(3).map((post) => <RealEstateEditorialCard key={post._id} post={post} />)}</div>}
+        </>}
       </div>
     </section>
   </main>;

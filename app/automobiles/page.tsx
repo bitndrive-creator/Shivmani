@@ -469,34 +469,6 @@ export default function AutomobilesPage() {
           </div>
         </section>
 
-        {/* ══ CTA ═══════════════════════════════════════════════ */}
-        <section style={{ position: 'relative', overflow: 'hidden', background: '#F7F4ED', padding: '100px 32px', borderTop: '1px solid rgba(201,168,76,0.1)' }}>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,#C9A84C,transparent)', opacity: 0.4 }} />
-            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg,transparent,#C9A84C,transparent)', opacity: 0.4 }} />
-            <div style={{ position: 'absolute', right: -80, top: '50%', transform: 'translateY(-50%)', width: 480, height: 480, borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%)' }} />
-          </div>
-          <div style={{ maxWidth: 780, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-            <div style={{ fontSize: 36, marginBottom: 24, opacity: 0.55 }}>🚗</div>
-            <p style={{ fontSize: 15, letterSpacing: '0.5em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.5)', marginBottom: 18 }}>We Source. You Drive.</p>
-            <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(32px,5.5vw,68px)', fontWeight: 300, color: '#282722', lineHeight: 1.12, marginBottom: 20, letterSpacing: '0.015em' }}>
-              Need Sourcing<br /><em style={{ color: '#DFC27A', fontStyle: 'italic' }}>Assistance?</em>
-            </h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'center', marginBottom: 28 }}>
-              <div style={{ width: 48, height: 1, background: 'rgba(201,168,76,0.3)' }} />
-              <span style={{ color: '#C9A84C', fontSize: 14, opacity: 0.6 }}>◈</span>
-              <div style={{ width: 48, height: 1, background: 'rgba(201,168,76,0.3)' }} />
-            </div>
-            <p style={{ fontSize: 14, color: 'rgba(40,39,34,0.38)', fontWeight: 300, lineHeight: 1.85, maxWidth: 540, margin: '0 auto 52px' }}>
-              Looking for a specific model, a rare edition, or need expert guidance on your next acquisition? Our network of trusted dealers and specialists is at your service.
-            </p>
-            <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/partner-with-us?category=automobiles" className="ilh-cta-primary">Get Sourcing Help</Link>
-              <Link href="/curated-partners?category=automobiles" className="ilh-cta-secondary">View All Dealers</Link>
-            </div>
-          </div>
-        </section>
-
       </main>
     </>
   );

@@ -111,6 +111,12 @@ export default function NewsPage() {
   const [allPosts, setAllPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('category') === 'real-estate') {
+      setActive('Real Estate');
+    }
+  }, []);
+
   // API se saare published posts fetch karo
   useEffect(() => {
     const fetchPosts = async () => {

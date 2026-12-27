@@ -65,12 +65,14 @@ a { color: inherit; }
 .nav-brand-menu { position: relative; flex: 0 0 auto; }
 .nav-real-estate-menu .brand-mega-menu { grid-template-columns: 1fr; width: min(420px,88vw); }
 .brand-mega-menu { position: absolute; top: calc(100% - 1px); left: 0; z-index: 120; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: min(900px,88vw); max-height: min(74vh,680px); overflow-y: auto; overscroll-behavior: contain; padding: 24px 28px 26px; color: #282722; background: #fffefa; border: 1px solid rgba(54,49,39,.12); box-shadow: 0 18px 34px rgba(20,18,15,.17); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
-.nav-brand-menu:nth-of-type(2) .brand-mega-menu { width: min(920px,88vw); }
-.brand-mega-menu.jewellery-mega-menu { position: fixed; top: 82px; left: auto; right: clamp(16px,4vw,56px); width: min(1120px,90vw); grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; transform: translateY(8px); }
+.nav-brand-menu:nth-of-type(2) .brand-mega-menu { width: min(520px,88vw); }
+.brand-mega-menu.jewellery-mega-menu { position: fixed; top: 82px; left: auto; right: clamp(16px,4vw,56px); width: min(520px,90vw); grid-template-columns: 1fr; gap: 24px; transform: translateY(8px); }
 .nav-brand-menu:hover .brand-mega-menu.jewellery-mega-menu, .nav-brand-menu:focus-within .brand-mega-menu.jewellery-mega-menu { transform: translateY(0); }
 .nav-brand-menu:nth-of-type(3) .brand-mega-menu { left: auto; right: 0; }
 .nav-brand-menu:nth-of-type(3) .brand-mega-menu.jewellery-mega-menu { left: auto; right: clamp(16px,4vw,56px); }
 .nav-brand-menu:hover .brand-mega-menu, .nav-brand-menu:focus-within .brand-mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-brand-menu.popup-dismissed .brand-mega-menu { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
+html[data-nav-menu-dismissed] .nav-brand-menu .brand-mega-menu { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
 .brand-menu-group h3 { margin: 0 0 16px; color: #77736a; font-size: 12px; font-weight: 500; }
 .brand-menu-group > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; }
 .nav-real-estate-menu .brand-menu-group > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -468,6 +470,29 @@ a { color: inherit; }
 .detail-price a { margin-top: 3px; color: #6e6044; text-decoration: none; text-transform: uppercase; font-size: 8px; letter-spacing: .12em; }
 .detail-price a span { margin-left: 4px; }
 .detail-gallery { position: relative; }
+.featured-detail-layout, .trending-detail-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(300px,.8fr); align-items: center; gap: clamp(34px,6vw,88px); padding-top: 18px; padding-bottom: 86px; }
+.featured-detail-image { position: relative; min-height: 390px; aspect-ratio: 1.25; overflow: hidden; background: #e8e4dc; }
+.featured-detail-copy, .trending-detail-copy { min-width: 0; }
+.featured-detail-copy h1, .trending-detail-copy h1 { margin: 12px 0 0; color: #282722; font: 400 clamp(38px,5vw,66px)/.98 var(--font-cormorant),Georgia,serif; }
+.featured-detail-category { margin: 28px 0 0; color: #8a7041; text-transform: uppercase; font-size: 9px; letter-spacing: .18em; }
+.featured-detail-location { margin: 16px 0 0; color: #706a60; font-size: 11px; line-height: 1.8; letter-spacing: .04em; }
+.featured-detail-description { max-width: 500px; margin: 26px 0; color: #777267; font: 17px/1.8 var(--font-cormorant),Georgia,serif; }
+.featured-detail-price { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.featured-detail-price > span { color: #8e887d; text-transform: uppercase; font-size: 8px; letter-spacing: .14em; }
+.featured-detail-price strong { color: #34312b; font: 500 clamp(22px,2.3vw,31px) var(--font-cormorant),Georgia,serif; white-space: normal; }
+.featured-detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 24px; margin-top: 24px; }
+.featured-detail-actions .button { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 0 17px; text-decoration: none; text-transform: uppercase; font-size: 8px; letter-spacing: .12em; }
+.trending-detail-layout { align-items: start; }
+.listing-detail-gallery { position: relative; min-width: 0; aspect-ratio: 1.2; max-height: 680px; overflow: hidden; background: #e8e4dc; }
+.listing-detail-gallery img.trending-image-slide { z-index: 0; opacity: 0; transform: scale(1.035); animation-name: trending-card-crossfade; animation-timing-function: linear; animation-iteration-count: infinite; }
+.listing-detail-gallery .trending-category-tag, .listing-detail-gallery .trending-listing-badge { z-index: 2; }
+.trending-detail-copy .detail-location { font-size: 13px; line-height: 1.8; }
+.trending-detail-copy .featured-detail-price { margin-top: 25px; }
+.trending-detail-specs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 24px 0 0; border-top: 1px solid var(--line); }
+.trending-detail-specs div { padding: 14px 8px 13px 0; border-bottom: 1px solid var(--line); }
+.trending-detail-specs dt { margin-bottom: 5px; color: #8b857a; text-transform: uppercase; font-size: 8px; letter-spacing: .12em; }
+.trending-detail-specs dd { margin: 0; color: #35322c; font-size: 12px; }
+.trending-listing-copy h3 a, .trending-listing-copy h3 a:hover { color: inherit; text-decoration: none; }
 .market-photo-detail { aspect-ratio: 1.9; max-height: 660px; min-height: 330px; border: 1px solid var(--line); }
 .gallery-count { position: absolute; right: 14px; bottom: 14px; padding: 8px 10px; background: rgba(255,254,250,.94); color: #696357; text-transform: uppercase; font-size: 7px; letter-spacing: .13em; }
 .detail-content { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(290px,.75fr); align-items: start; gap: clamp(32px,7vw,92px); padding-top: 57px; padding-bottom: 64px; }
@@ -543,6 +568,10 @@ a { color: inherit; }
   .market-results-line { margin-top: 24px; }
   .market-results-line > span { max-width: 135px; text-align: right; line-height: 1.6; }
   .detail-breadcrumb { width: calc(100% - 38px); margin: 88px auto 17px; gap: 7px; font-size: 7px; }
+  .featured-detail-layout, .trending-detail-layout { grid-template-columns: 1fr; gap: 24px; padding-top: 6px; padding-bottom: 54px; }
+  .featured-detail-image { min-height: 280px; aspect-ratio: 1.12; }
+  .listing-detail-gallery { aspect-ratio: 1.05; max-height: none; }
+  .featured-detail-copy h1, .trending-detail-copy h1 { font-size: clamp(38px,11vw,58px); }
   .detail-heading { flex-direction: column; align-items: start; gap: 17px; padding-bottom: 17px; }
   .detail-price { align-items: start; }
   .market-photo-detail { min-height: 265px; aspect-ratio: 1.25; }
@@ -687,7 +716,7 @@ main:not(.home-page):not(.property-page):not(.house-category-page):not(.auth-pag
   .site-header-inner { height: 72px; padding: 0 25px; }
   .desktop-nav { gap: 30px; }
   .brand-mega-menu { max-width:88vw; }
-  .brand-mega-menu.jewellery-mega-menu { top:72px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .brand-mega-menu.jewellery-mega-menu { top:72px; grid-template-columns:1fr; }
   .desktop-nav > a, .nav-categories > button { font-size: 11px; letter-spacing: .1em; white-space: nowrap; }
   .header-contact { font-size: 8px; padding: 10px; }
   .property-toolbar { grid-template-columns: repeat(3, 1fr); }
