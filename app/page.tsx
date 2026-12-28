@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { TRENDING_DEMO_LISTINGS, type TrendingDemoListing } from '@/data/trending-demo-listings';
 import { FEATURED_LISTINGS } from '@/data/featured-listings';
 import { NEW_TO_MARKET_JEWELLERY, TRENDING_JEWELLERY, type JewellerySelection } from '@/data/jewellery-catalog';
+import { EXPERIENCES } from '@/data/experiences';
 
 const categories = [
   { name: 'Real Estate', href: '/real-estate', image: '/images/real-estate-residence-01.png', note: 'Exceptional addresses' },
@@ -57,18 +58,11 @@ function StandardIcon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-const experiences = [
-  { title: 'Hot Air Balloon', category: 'Bespoke Experiences', href: '/hospitality', image: '/images/exp-air.jpeg' },
-  { title: 'Wimbledon', category: 'Sport & Culture', href: '/weddings', image: '/images/wimbledon.jpeg' },
-  { title: 'Monaco Grand Prix', category: 'Motorsport', href: '/beauty', image: '/images/monaco.jpeg' },
-  { title: 'Haute Couture Week', category: 'Fashion', href: '/curated-partners', image: '/images/haut.jpeg' },
-];
-
 const privateAllocations = [
-  { title: 'Art', image: '/images/pvt-art.jpeg', href: '/coming-soon/art-living' },
+  { title: 'Art', image: '/images/pvt-art.jpeg' },
   { title: 'Jewellery', image: '/images/pvt-jwell.jpeg', href: '/jewellery-watches' },
   { title: 'Timepieces', image: '/images/pvt-time.jpeg', href: '/jewellery-watches' },
-  { title: 'Vintage Collections', image: '/images/pvt-vintag.jpeg', href: '/coming-soon/collectibles' },
+  { title: 'Vintage Collections', image: '/images/pvt-vintag.jpeg' },
 ];
 
 const JOURNAL_JEWELLERY_SELECTIONS: JewellerySelection[] = [
@@ -150,10 +144,10 @@ function PrivateAllocationsSection() {
   return <section className="private-allocations" aria-labelledby="private-allocations-title">
     <div className="section-wrap">
       <div className="section-heading"><div><p className="eyebrow">Art, jewellery, watches &amp; rare finds</p><h2 id="private-allocations-title">Private Allocations</h2></div><Link href="/category" className="text-link">Explore the collection <span>↗</span></Link></div>
-      <div className="allocation-grid">{privateAllocations.map((item) => <Link className="allocation-card" href={item.href} key={item.title}>
-        <div className="allocation-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /></div>
-        <div className="allocation-copy"><h3>{item.title}</h3></div>
-      </Link>)}</div>
+      <div className="allocation-grid">{privateAllocations.map((item) => {
+        const content = <><div className="allocation-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /></div><div className="allocation-copy"><h3>{item.title}</h3></div></>;
+        return item.href ? <Link className="allocation-card" href={item.href} key={item.title}>{content}</Link> : <article className="allocation-card" key={item.title}>{content}</article>;
+      })}</div>
     </div>
   </section>;
 }
@@ -193,7 +187,7 @@ export default function HomePage() {
 
     <section className="home-intro home-standard" aria-label="The Indian Luxury House difference"><div className="home-standard-copy section-wrap"><h2>Curator of the world&apos;s most exceptional assets</h2><p>Born in India with a borderless vision, ILH connects discerning collectors and global investors with the world&apos;s finest trophy real estate, rare hypercars, haute joaillerie, and bespoke experiences.Every asset in our portfolio is vetted for provenance, rarity, and distinction.</p></div><div className="home-standard-grid section-wrap">{standards.map((standard) => <article className="standard-card" key={standard.title}><div className="standard-icon"><StandardIcon name={standard.icon} /></div><h2>{standard.title}</h2><p>{standard.text}</p></article>)}</div></section>
 
-    <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Categories</h2></div><span className="section-index">01 — 20</span></div><div className="house-category-grid">{collectionCategories.map((category, index) => <Link href={category.href} className="house-category-card" aria-label={`Explore ${category.name}`} key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span></div></Link>)}</div></div></section>
+    <section className="home-categories"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Explore the house</p><h2>Categories</h2></div><span className="section-index">01 — 20</span></div><div className="house-category-grid">{collectionCategories.map((category, index) => <article className="house-category-card" key={category.name}><div className="house-category-image">{category.image ? <Image src={category.image} alt={category.name} fill sizes="(max-width: 700px) 50vw, 20vw" style={{ objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} /> : <span className="house-category-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}<span className="house-category-shade" /><span className="house-category-title"><small>Category {String(index + 1).padStart(2, '0')}</small><h2>{category.name}</h2></span></div></article>)}</div></div></section>
 
     <section className="home-featured"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">A considered selection</p><h2>Featured</h2></div></div><div className="featured-grid">{FEATURED_LISTINGS.map((listing) => <Link className="featured-card" href={`/featured/${listing.slug}`} key={listing.slug}><div className="featured-image"><Image src={listing.image} alt={listing.title} fill sizes="(max-width: 700px) 88vw, (max-width: 1000px) 45vw, 25vw" style={{ objectFit: 'cover' }} /></div><div className="featured-copy"><p className="featured-price">{listing.price}</p><h3>{listing.title}</h3><p className="featured-location">{listing.location}</p><span className="featured-view">View details <span aria-hidden="true">↗</span></span></div></Link>)}</div></div></section>
 
@@ -201,7 +195,7 @@ export default function HomePage() {
 
     <PrivateAllocationsSection />
 
-    <section className="home-experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div></div><div className="experience-grid">{experiences.map((experience) => <Link href={experience.href} className="experience-card" key={experience.title}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
+    <section className="home-experiences" id="experiences"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Beyond the collection</p><h2>Experiences, considered.</h2></div></div><div className="experience-grid">{EXPERIENCES.map((experience) => <Link href={`/experiences/${experience.slug}`} className="experience-card" key={experience.slug}><Image src={experience.image} alt="" fill sizes="(max-width: 700px) 80vw, 25vw" style={{ objectFit: 'cover' }} /><span className="experience-shade" /><span className="eyebrow">{experience.category}</span><h3>{experience.title}</h3><span className="experience-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
 
     <section className="home-journal"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">Perspectives & discoveries</p><h2>From the journal</h2></div><Link href="/jewellery-watches#new-to-market" className="text-link">Explore new arrivals <span>↗</span></Link></div><div className="story-grid">{JOURNAL_JEWELLERY_SELECTIONS.map((item, index) => <JournalSelectionCard key={item.slug} item={item} featured={index === 0} />)}</div></div></section>
 

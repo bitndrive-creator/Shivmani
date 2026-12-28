@@ -205,7 +205,7 @@ function RelatedCard({ post }: { post: Post }) {
         <h3 style={{ fontFamily: 'Georgia,serif', fontSize: 16, fontWeight: 400, color: hov ? '#8B6914' : '#1A1A1A', lineHeight: 1.4, marginBottom: 10, transition: 'color .25s', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', letterSpacing: '0.01em' }}>
           {post.title}
         </h3>
-        <span style={{ fontSize: 13, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.65)' }}>{post.author}</span>
+        {!(['Real Estate', 'Automobiles', 'Bikes & Cars'].includes(post.category) && /manish\s+tharwani/i.test(post.author?.trim() ?? '')) && <span style={{ fontSize: 13, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.65)' }}>{post.author}</span>}
       </div>
     </Link>
   );
@@ -328,6 +328,7 @@ export default function BlogDetailPage({ params }: { params: Promise<{ catSlug: 
   const imgSrc = getImg(post.coverImage, post.category);
   const catMeta = CATEGORIES.find(c => c.name === post.category);
   const postCatSlug = CAT_SLUG_MAP[post.category] ?? catSlug;
+  const showAuthor = !(['Real Estate', 'Automobiles', 'Bikes & Cars'].includes(post.category) && /manish\s+tharwani/i.test(post.author?.trim() ?? ''));
 
   const samecat = allPosts.filter(p => p._id !== post._id && p.category === post.category).slice(0, 3);
   const moreRelated = samecat.length < 3
@@ -389,8 +390,7 @@ export default function BlogDetailPage({ params }: { params: Promise<{ catSlug: 
             </h1>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, fontSize: 15, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(201,168,76,0.5)' }}>
-              <span style={{ color: '#C9A84C', fontWeight: 500 }}>By {post.author}</span>
-              <span style={{ width: 3, height: 3, borderRadius: '50%', background: 'rgba(201,168,76,0.3)', display: 'inline-block' }} />
+              {showAuthor && <><span style={{ color: '#C9A84C', fontWeight: 500 }}>By {post.author}</span><span style={{ width: 3, height: 3, borderRadius: '50%', background: 'rgba(201,168,76,0.3)', display: 'inline-block' }} /></>}
               <span>{formatDate(post.createdAt)}</span>
               <span style={{ width: 3, height: 3, borderRadius: '50%', background: 'rgba(201,168,76,0.3)', display: 'inline-block' }} />
               <span>{post.readTime} min read</span>
@@ -459,7 +459,7 @@ export default function BlogDetailPage({ params }: { params: Promise<{ catSlug: 
               )}
 
               {/* Author box */}
-              <div style={{ marginTop: 52, padding: '26px 30px', background: '#F5F0E8', borderLeft: '3px solid #C9A84C', display: 'flex', alignItems: 'flex-start', gap: 20 }}>
+              {showAuthor && <div style={{ marginTop: 52, padding: '26px 30px', background: '#F5F0E8', borderLeft: '3px solid #C9A84C', display: 'flex', alignItems: 'flex-start', gap: 20 }}>
                 <div style={{ width: 52, height: 52, borderRadius: '50%', background: '#F7F4ED', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <span style={{ fontFamily: 'Georgia,serif', fontSize: 20, color: '#C9A84C', fontWeight: 300 }}>
                     {post.author.split(' ').map(n => n[0]).join('').slice(0, 2)}
@@ -472,7 +472,7 @@ export default function BlogDetailPage({ params }: { params: Promise<{ catSlug: 
                     Senior contributor to Indian Luxury House, specialising in {post.category.toLowerCase()} and the culture of connoisseurship.
                   </p>
                 </div>
-              </div>
+              </div>}
             </div>
 
             {/* ── SIDEBAR ── */}

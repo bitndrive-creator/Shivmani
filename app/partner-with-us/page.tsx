@@ -113,17 +113,17 @@ export default function PartnerPage() {
             <h1 style={{
               fontFamily: 'Georgia, serif',
               fontSize: 'clamp(36px, 6vw, 74px)',
-              fontWeight: 300, color: '#282722',
+              fontWeight: 300, color: '#F7F4ED',
               lineHeight: 1.1, letterSpacing: '0.02em', marginBottom: 28,
             }}>
-              Partner With <em style={{ color: '#C9A84C' }}>Indian Luxury House</em>
+              Partner With<br /><em style={{ color: '#C9A84C' }}>Indian Luxury House</em>
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, marginBottom: 28 }}>
               <div style={{ width: 64, height: 1, background: 'rgba(201,168,76,0.35)' }} />
               <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#1B4D45' }} />
               <div style={{ width: 64, height: 1, background: 'rgba(201,168,76,0.35)' }} />
             </div>
-            <p style={{ fontSize: 16, color: 'rgba(40,39,34,0.5)', fontWeight: 300, fontFamily: 'sans-serif', letterSpacing: '0.02em' }}>
+            <p style={{ fontSize: 16, color: 'rgba(247,244,237,0.78)', fontWeight: 400, fontFamily: 'sans-serif', letterSpacing: '0.02em' }}>
               Reach India&apos;s luxury audience through trusted visibility.
             </p>
           </div>
@@ -149,7 +149,7 @@ export default function PartnerPage() {
                 overflow: 'hidden',
                 borderTop: i < 3 ? '2px solid #1B4D45' : '2px solid #C9A84C',
               }}>
-                <p style={{ fontFamily: 'Georgia, serif', fontSize: 42, fontWeight: 300, color: '#f5f5f5', marginBottom: 12, lineHeight: 1 }}>{s.num}</p>
+                <p style={{ fontFamily: 'Georgia, serif', fontSize: 42, fontWeight: 700, color: '#1B4D45', marginBottom: 12, lineHeight: 1 }}>{s.num}</p>
                 <div style={{ width: 24, height: 1, background: '#C9A84C', marginBottom: 16 }} />
                 <h3 style={{ fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: 400, color: '#0a0a0a', marginBottom: 12, letterSpacing: '0.02em' }}>{s.title}</h3>
                 <p style={{  fontSize: 15, color: '#666', lineHeight: 1.8, fontWeight: 300, fontFamily: 'sans-serif' }}>{s.desc}</p>
@@ -166,17 +166,17 @@ export default function PartnerPage() {
           <div style={{ maxWidth: 1100, margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 56 }}>
               <p style={{ fontSize: 15, letterSpacing: '0.45em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 16, fontFamily: 'sans-serif' }}>The Advantage</p>
-              <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, color: '#282722', letterSpacing: '0.01em' }}>Why Work With Us</h2>
+              <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(28px, 4vw, 46px)', fontWeight: 300, color: '#F7F4ED', letterSpacing: '0.01em' }}>Why Work With Us</h2>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }} className="partner-why">
               {WHY.map((w, i) => (
                 <div key={w.title} style={{ textAlign: 'center', padding: '40px 24px', border: '1px solid rgba(201,168,76,0.12)', position: 'relative' }}>
                   <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: 40, height: 1, background: '#C9A84C' }} />
-                  <p style={{ fontFamily: 'Georgia, serif', fontSize: 48, fontWeight: 300, color: 'rgba(27,77,69,0.4)', marginBottom: 20, lineHeight: 1 }}>0{i + 1}</p>
-                  <h3 style={{ fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: 400, color: '#282722', marginBottom: 14, letterSpacing: '0.02em' }}>{w.title}</h3>
+                  <p style={{ fontFamily: 'Georgia, serif', fontSize: 48, fontWeight: 700, color: '#C9A84C', marginBottom: 20, lineHeight: 1 }}>0{i + 1}</p>
+                  <h3 style={{ fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: 600, color: '#F7F4ED', marginBottom: 14, letterSpacing: '0.02em' }}>{w.title}</h3>
                   <div style={{ width: 24, height: 1, background: '#C9A84C', margin: '0 auto 16px' }} />
-                  <p style={{  fontSize: 15, color: 'rgba(40,39,34,0.45)', lineHeight: 1.85, fontWeight: 300, fontFamily: 'sans-serif' }}>{w.desc}</p>
+                  <p style={{  fontSize: 15, color: 'rgba(247,244,237,0.82)', lineHeight: 1.85, fontWeight: 500, fontFamily: 'sans-serif' }}>{w.desc}</p>
                 </div>
               ))}
             </div>

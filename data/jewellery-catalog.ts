@@ -143,16 +143,6 @@ export const NEW_TO_MARKET_JEWELLERY = [
     price: '₹48,50,000',
     specs: '18K white gold set with VVS1-EF clarity pear-shaped, marquise, and round brilliant diamonds in a fluid floral lattice. Includes collar necklace and chandelier drop earrings.',
   },
-  ...TRENDING_JEWELLERY.filter((item) => item.category === 'Maison').slice(1, 2),
-  {
-    slug: 'new-market-ruby-red-high-jewellery-timepiece',
-    title: 'Ruby-Red High-Jewellery Timepiece',
-    category: 'Timepiece',
-    subtitle: 'Red gemstone-set dial and case · Private enquiry',
-    image: '/images/jewellery/new-market-ruby-red-timepiece.jpg',
-    price: 'Price on enquiry',
-    specs: 'A red gemstone-set dial and case presented on a dark leather strap. Further details are available by private enquiry.',
-  },
   {
     slug: 'new-market-bvlgari-serpenti-misteriosi-emerald-diamond-cuff',
     title: 'Bvlgari Serpenti Misteriosi High-Jewellery Emerald & Diamond Cuff',
@@ -162,6 +152,16 @@ export const NEW_TO_MARKET_JEWELLERY = [
     price: '₹5,75,00,000',
     specs: 'Double-coil 18K white gold articulated serpent bracelet pavé-set with 32+ carats of brilliant and marquise diamonds, pear-cut Zambian emerald eyes, concealed Piccolissimo mechanical micro-caliber BVL 100.',
   },
+  {
+    slug: 'new-market-ruby-red-high-jewellery-timepiece',
+    title: 'Ruby-Red High-Jewellery Timepiece',
+    category: 'Timepiece',
+    subtitle: 'Red gemstone-set dial and case · Private enquiry',
+    image: '/images/jewellery/new-market-ruby-red-timepiece.jpg',
+    price: 'Price on enquiry',
+    specs: 'A red gemstone-set dial and case presented on a dark leather strap. Further details are available by private enquiry.',
+  },
+  ...TRENDING_JEWELLERY.filter((item) => item.category === 'Maison').slice(1, 2),
 ];
 
 export const EDITORIAL_JEWELLERY: JewellerySelection[] = [

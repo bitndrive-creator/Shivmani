@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import { CAR_POPULAR_MAKES, CAR_POPULAR_MODELS } from '../../data/marketplace-navigation';
+import { AUTOMOBILE_LISTINGS } from '../../data/automobile-catalog';
 
 const NAV_LINKS = [
   { label: 'Home',                href: '/'                  },
@@ -21,13 +22,14 @@ const THIS_CATEGORY = 'Automobiles';
 const THIS_CAT_SLUG = 'automobiles';
 const API_BASE = 'https://api.indianluxuryhouse.com';
 
-const LAUNCHES = [
+const LAUNCHES = AUTOMOBILE_LISTINGS;
+/*const OLD_LAUNCHES = [
   { slug: 'rolls-royce-spectre-india',    type: 'Electric Coupe',    segment: 'Cars',  name: 'Rolls-Royce Spectre',    brand: 'Rolls-Royce',  price: '₹7.5 Cr onwards',   power: '577 bhp',   img: '/images/hero-cars.jpg',      tag: 'New Launch',  highlight: 'First all-electric ultra-luxury'    },
   { slug: 'bentley-bentayga-ewb-india',   type: 'Ultra Luxury SUV',  segment: 'Cars',  name: 'Bentley Bentayga EWB',   brand: 'Bentley',      price: '₹5.25 Cr onwards',  power: '542 bhp',   img: '/images/automobiles.jpg',    tag: 'New Arrival', highlight: 'Extended wheelbase, rear sanctuary' },
   { slug: 'lamborghini-urus-se-india',    type: 'Super SUV',         segment: 'Cars',  name: 'Lamborghini Urus SE',    brand: 'Lamborghini',  price: '₹4.18 Cr onwards',  power: '789 bhp',   img: '/images/placeholder-car.jpg',tag: 'Hybrid',      highlight: 'Plug-in hybrid super SUV'           },
   { slug: 'ferrari-roma-spider-india',    type: 'Grand Tourer',      segment: 'Cars',  name: 'Ferrari Roma Spider',    brand: 'Ferrari',      price: '₹4.02 Cr onwards',  power: '620 bhp',   img: '/images/automobiles.jpg',    tag: 'Limited',     highlight: 'Open-top Italian perfection'        },
   { slug: 'ducati-panigale-v4-sp2',       type: 'Superbike',         segment: 'Bikes', name: 'Ducati Panigale V4 SP2', brand: 'Ducati',       price: '₹64.98 L onwards',  power: '215.5 bhp', img: '/images/bike.jpeg',          tag: 'Track Ready', highlight: 'Track-derived performance'          },
-];
+];*/
 
 const DEALERS = [
   { slug: 'navnit-motors-mumbai',      name: 'Navnit Motors',     brands: ['Rolls-Royce', 'Bentley', 'Lamborghini'], city: 'Mumbai',    established: '1952', img: '/images/dealer-navnit.jpg',      specialty: 'Ultra Luxury Multi-Brand', rating: '4.9' },
@@ -87,7 +89,7 @@ function ILHLogo({ size = 36 }: { size?: number }) {
 
 function LaunchCard({ car, carousel = false, anchorId }: { car: typeof LAUNCHES[0]; carousel?: boolean; anchorId?: string }) {
   const [saved, setSaved] = useState(false);
-  const query = `/automobiles?search=${encodeURIComponent(car.name)}#featured`;
+  const detailsHref = `/automobiles/selection/${car.slug}`;
 
   return (
     <article id={anchorId} className={carousel ? 'trending-listing-card auto-listing-card' : 'featured-card auto-featured-card'}>
@@ -103,7 +105,7 @@ function LaunchCard({ car, carousel = false, anchorId }: { car: typeof LAUNCHES[
         <p className="auto-card-brand">{car.brand}</p>
         <h3>{car.name}</h3>
         <p className={carousel ? 'trending-listing-location auto-card-specs' : 'featured-location auto-card-specs'}>{car.type}<span aria-hidden="true"> · </span>{car.power}</p>
-        <Link className={carousel ? 'trending-details-link' : 'featured-view'} href={query}>View details <span aria-hidden="true">↗</span></Link>
+        <Link className={carousel ? 'trending-details-link' : 'featured-view'} href={detailsHref}>View details <span aria-hidden="true">↗</span></Link>
       </div>
     </article>
   );
@@ -147,7 +149,6 @@ function EditorialCard({ post, big = false }: { post: Post; big?: boolean }) {
 
   // ✅ coverImage from API, fallback to category default
   const imgSrc = getImg(post.coverImage, post.category);
-  const postUrl = `/${THIS_CAT_SLUG}/${post.slug}`;
   const authorName = /manish\s+tharwani/i.test(post.author.trim()) ? '' : post.author;
 
   const formatDate = (iso: string) => {
@@ -156,8 +157,7 @@ function EditorialCard({ post, big = false }: { post: Post; big?: boolean }) {
   };
 
   return (
-    <Link
-      href={postUrl}
+    <article
       style={{ display: 'block', textDecoration: 'none', background: hov ? '#F5F0E8' : '#FAFAF8', transition: 'background .2s', border: '1px solid rgba(0,0,0,0.06)', height: '100%' }}
     >
       <div onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)} style={{ height: '100%' }}>
@@ -186,7 +186,7 @@ function EditorialCard({ post, big = false }: { post: Post; big?: boolean }) {
           </div>
         </div>
       </div>
-    </Link>
+    </article>
   );
 }
 
@@ -432,7 +432,6 @@ export default function AutomobilesPage() {
                 <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(26px,3.5vw,44px)', fontWeight: 300, color: '#1A1A1A', letterSpacing: '0.02em' }}>Editorial Stories</h2>
                 <div style={{ width: 56, height: 1, background: 'linear-gradient(90deg,#C9A84C,transparent)', marginTop: 18 }} />
               </div>
-              <a href={`/news?category=${THIS_CAT_SLUG}`} className="ilh-view-all">All {THIS_CATEGORY} Stories →</a>
             </div>
 
             {editorialLoading && (

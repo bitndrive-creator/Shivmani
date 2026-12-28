@@ -33,7 +33,7 @@ function editorialImage(coverImage?: string) {
 function RealEstateEditorialCard({ post, big = false }: { post: EditorialPost; big?: boolean }) {
   const authorName = /manish\s+tharwani/i.test(post.author?.trim() ?? '') ? '' : post.author;
   const date = new Date(post.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  return <a href={`/news?category=real-estate`} style={{ display: 'block', height: '100%', textDecoration: 'none', background: '#FAFAF8', border: '1px solid rgba(0,0,0,0.06)' }}>
+  return <article style={{ display: 'block', height: '100%', background: '#FAFAF8', border: '1px solid rgba(0,0,0,0.06)' }}>
     <div style={{ position: 'relative', paddingBottom: big ? '55%' : '62%', overflow: 'hidden', background: '#1A1A1A' }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={editorialImage(post.coverImage)} alt={post.title} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
@@ -49,7 +49,7 @@ function RealEstateEditorialCard({ post, big = false }: { post: EditorialPost; b
         <span style={{ marginLeft: 'auto', fontSize: 13, color: '#5a564e', whiteSpace: 'nowrap' }}>{date} · {post.readTime} min</span>
       </div>
     </div>
-  </a>;
+  </article>;
 }
 
 function RealEstateEditorialSkeleton({ big = false }: { big?: boolean }) {
@@ -246,7 +246,6 @@ export default function RealEstatePage() {
             <p style={{ fontSize: 12, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#8a7041', marginBottom: 10 }}>Property perspectives</p>
             <h2 style={{ fontFamily: 'Georgia,serif', fontSize: 'clamp(28px,4vw,48px)', fontWeight: 400, color: '#171714', margin: 0 }}>Editorial Stories</h2>
           </div>
-          <Link href="/news?category=real-estate" className="ilh-view-all">All Property Stories →</Link>
         </div>
         {editorialLoading && <div className="jwl-editorial" style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 20 }}><RealEstateEditorialSkeleton big /><div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}><RealEstateEditorialSkeleton /><RealEstateEditorialSkeleton /></div></div>}
         {!editorialLoading && editorialPosts.length === 0 && <div style={{ textAlign: 'center', padding: '60px 0', color: '#3f3c36' }}><p style={{ fontFamily: 'Georgia,serif', fontSize: 20, marginBottom: 8, color: 'rgba(40,39,34,.4)' }}>No stories published yet.</p><p style={{ fontSize: 16 }}>Check back soon for Real Estate editorial content.</p></div>}

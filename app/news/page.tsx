@@ -47,6 +47,8 @@ function ArticleCard({ article, big = false }: { article: Post; big?: boolean })
   const accent = CAT_COLORS[article.category] ?? '#1B4D45';
   const catSlug = CAT_SLUG[article.category] ?? 'news';
   const postUrl = `/${catSlug}/${article.slug}`;
+  const isTargetEditorial = article.category === 'Real Estate' || article.category === 'Automobiles' || article.category === 'Bikes & Cars';
+  const showAuthor = !(isTargetEditorial && /manish\s+tharwani/i.test(article.author?.trim() ?? ''));
 
   return (
     <a
@@ -78,7 +80,7 @@ function ArticleCard({ article, big = false }: { article: Post; big?: boolean })
         <div style={{ width: hov ? 36 : 24, height: 1, background: '#C9A84C', marginBottom: 14, transition: 'width 0.3s' }} />
         <p style={{ fontSize: 14, lineHeight: 1.85, fontWeight: 300, fontFamily: 'sans-serif', color: hov ? 'rgba(255,255,255,0.45)' : '#666', marginBottom: 20, flex: 1 }}>{article.excerpt}</p>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C9A84C', fontFamily: 'sans-serif', fontWeight: 500 }}>{article.author}</span>
+          {showAuthor && <span style={{ fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C9A84C', fontFamily: 'sans-serif', fontWeight: 500 }}>{article.author}</span>}
           <span style={{ fontSize: 14, color: hov ? 'rgba(255,255,255,0.25)' : '#bbb', fontFamily: 'sans-serif' }}>{article.readTime} min read</span>
         </div>
       </div>
