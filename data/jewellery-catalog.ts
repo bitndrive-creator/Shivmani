@@ -171,7 +171,14 @@ export const NEW_TO_MARKET_JEWELLERY = [
     price: 'Price on enquiry',
     specs: 'A red gemstone-set dial and case presented on a dark leather strap. Further details are available by private enquiry.',
   },
-  ...TRENDING_JEWELLERY.filter((item) => item.category === 'Maison').slice(1, 2),
+  {
+    slug: 'new-market-van-cleef-arpels',
+    title: 'Van Cleef & Arpels',
+    category: 'Maison',
+    subtitle: 'Paris, 1906 · Alhambra & floral motifs',
+    image: '/images/jewellery/emerald-display.png',
+    specs: 'Van Cleef & Arpels is recognised for its Alhambra signature and poetic floral motifs. Explore the maison and its distinctive approach to fine jewellery.',
+  },
 ];
 
 export const EDITORIAL_JEWELLERY: JewellerySelection[] = [
