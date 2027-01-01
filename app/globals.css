@@ -78,14 +78,13 @@ html[data-nav-menu-dismissed] .nav-brand-menu .brand-mega-menu { opacity: 0; vis
 .brand-menu-group h3 { margin: 0 0 16px; color: #77736a; font-size: 12px; font-weight: 500; }
 .brand-menu-group > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; }
 .nav-real-estate-menu .brand-menu-group > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.brand-menu-group a { display: block; padding: 7px 0; color: #282722; text-decoration: none; font-size: 13px; line-height: 1.35; border-bottom: 1px solid rgba(54,49,39,.07); }
-.brand-menu-group a:hover { color: #8a7041; }
+.brand-menu-group > div > span { display: block; padding: 7px 0; color: #282722; font-size: 13px; line-height: 1.35; border-bottom: 1px solid rgba(54,49,39,.07); }
 .mobile-nav-category { display: grid; gap: 0; }
 .mobile-nav-group { border-bottom:1px solid var(--line); }
 .mobile-nav-group summary { padding:11px 4px; color:var(--muted); font-size:9px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; list-style:none; }
 .mobile-nav-group summary::-webkit-details-marker { display:none; }
 .mobile-nav-group > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; padding:0 0 10px 14px; }
-.mobile-nav-group > div a { padding:9px 4px !important; border:0 !important; font-size:10px !important; letter-spacing:.04em !important; text-transform:none !important; }
+.mobile-nav-group > div > span { padding:9px 4px !important; color:var(--muted); font-size:10px !important; letter-spacing:.04em !important; text-transform:none !important; }
 .mobile-nav-subitem { padding-left: 18px !important; color: #77736a !important; font-size: 12px !important; }
 .nav-dropdown { position: absolute; top: 68px; left: 50%; min-width: 230px; padding: 12px; background: #fffefa; border: 1px solid var(--line); box-shadow: 0 15px 40px rgba(20,18,15,.15); transform: translate(-50%, 8px); opacity: 0; visibility: hidden; transition: .2s ease; }
 .nav-categories:hover .nav-dropdown, .nav-categories:focus-within .nav-dropdown { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
