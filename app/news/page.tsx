@@ -27,15 +27,6 @@ const CAT_COLORS: Record<string, string> = {
   'Curated Partners':    '#3D3D3D',
 };
 
-// Category ke hisab se slug (URL mein use hoga)
-const CAT_SLUG: Record<string, string> = {
-  'Real Estate':         'real-estate',
-  'Automobiles':         'automobiles',
-  'Jewellery & Watches': 'jewellery-watches',
-  'Weddings':            'weddings',
-  'Curated Partners':    'curated-partners',
-};
-
 function formatDate(iso: string) {
   try { return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
   catch { return iso; }
@@ -45,15 +36,11 @@ function formatDate(iso: string) {
 function ArticleCard({ article, big = false }: { article: Post; big?: boolean }) {
   const [hov, setHov] = useState(false);
   const accent = CAT_COLORS[article.category] ?? '#1B4D45';
-  const catSlug = CAT_SLUG[article.category] ?? 'news';
-  const postUrl = `/${catSlug}/${article.slug}`;
-  const isTargetEditorial = article.category === 'Real Estate' || article.category === 'Automobiles' || article.category === 'Bikes & Cars';
-  const showAuthor = !(isTargetEditorial && /manish\s+tharwani/i.test(article.author?.trim() ?? ''));
+  const showAuthor = !/manish\s+tharwani/i.test(article.author?.trim() ?? '');
 
   return (
-    <a
-      href={postUrl}
-      style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', height: '100%' }}
+    <article
+      style={{ display: 'flex', flexDirection: 'column', height: '100%' }}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
     >
@@ -65,7 +52,7 @@ function ArticleCard({ article, big = false }: { article: Post; big?: boolean })
         position: 'relative',
         overflow: 'hidden',
         transition: 'all 0.3s',
-        cursor: 'pointer',
+        cursor: 'default',
         display: 'flex',
         flexDirection: 'column',
         flex: 1,
@@ -84,7 +71,7 @@ function ArticleCard({ article, big = false }: { article: Post; big?: boolean })
           <span style={{ fontSize: 14, color: hov ? 'rgba(255,255,255,0.25)' : '#bbb', fontFamily: 'sans-serif' }}>{article.readTime} min read</span>
         </div>
       </div>
-    </a>
+    </article>
   );
 }
 
